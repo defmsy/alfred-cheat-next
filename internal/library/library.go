@@ -10,6 +10,12 @@ import (
 	"github.com/defmsy/alfred-cheat-next/internal/sheet"
 )
 
+// Entry is a sheet entry together with the file it was read from.
+type Entry struct {
+	sheet.Entry
+	File string
+}
+
 // Sheet is one named cheat sheet. Its name is the file name, so every file
 // with that name, in any sub-directory, contributes to the same sheet.
 type Sheet struct {
@@ -17,7 +23,7 @@ type Sheet struct {
 	// Files are the paths of the files that make up the sheet, in walk order.
 	Files []string
 	// Entries are the entries of all Files, in the order of Files.
-	Entries []sheet.Entry
+	Entries []Entry
 }
 
 // Discover returns the sheets under root, sorted by name. Sheets without any
@@ -59,7 +65,9 @@ func groupByName(files []sheetFile) []Sheet {
 			byName[name] = s
 		}
 		s.Files = append(s.Files, file.path)
-		s.Entries = append(s.Entries, sheet.Parse(file.text)...)
+		for _, entry := range sheet.Parse(file.text) {
+			s.Entries = append(s.Entries, Entry{Entry: entry, File: file.path})
+		}
 	}
 
 	sheets := make([]Sheet, 0, len(byName))

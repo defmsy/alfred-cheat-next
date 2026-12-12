@@ -13,7 +13,7 @@ sources:
 
 # Scope
 
-`library.Discover(root)` walks the sheet directory, reads each accepted file through the [sheet parser](sheet-parser.md) and returns `[]Sheet`, sorted by name. A `Sheet` has a `Name`, the `Files` it comes from and its parsed `Entries`. Reading the setting that holds `root` and choosing the sheet for a query come in later increments. Legacy behaviour is in [sheet format](../legacy/sheet-format.md).[^legacy-format]
+`library.Discover(root)` walks the sheet directory, reads each accepted file through the [sheet parser](sheet-parser.md) and returns `[]Sheet`, sorted by name. A `Sheet` has a `Name`, the `Files` it comes from and its parsed `Entries`; each `Entry` records the `File` it was read from. Reading the setting that holds `root` and choosing the sheet for a query come in later increments. Legacy behaviour is in [sheet format](../legacy/sheet-format.md).[^legacy-format]
 
 # Rules
 
@@ -44,7 +44,6 @@ sources:
 # Not done
 
 - Every call reads and parses every accepted file (legacy quirk 7). This is cheap for a few hundred small files, since the binary starts fresh per query anyway. Add an index only if it becomes measurable.
-- `Entries` do not record their file, so a global search result cannot yet open its sheet (legacy quirk 1). Add the file to the entry when the open-in-editor action is built.
 - One unreadable file fails the whole listing. A per-file warning may be better. Decide when the error items are designed.
 
 # Tests

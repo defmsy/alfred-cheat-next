@@ -39,6 +39,10 @@ Since increment B, searching works through the [matcher](matcher.md). The table 
 
 A notice has no `arg`, so Alfred cannot action it.[^alfred-json] An exact name wins over a longer one: with sheets `tar` and `tarball`, `tar` shows the entries of `tar` and `tarball` is reached by Tab completion, as in the legacy workflow.
 
+# Open in editor
+
+Every item has a Cmd modifier, "Open in editor", with the sheet file as its argument. The Script Filter has a second connection for Cmd to an **Open File** action with the default application. Entries open their own file, sheet-list items open the first file of the sheet. See [decision 0010](../decisions/0010-open-in-editor-with-system-default-app.md).
+
 # Paste action
 
 The Script Filter connects to two Alfred objects, as in the legacy workflow: **Copy to Clipboard** with auto-paste of `{query}` (the item's `arg`, which is the command), and a **notification** `command "<command>" pasted`. Dynamic placeholders are ignored in the clipboard object, so a command that contains text such as `{date}` is pasted as written.
@@ -48,7 +52,8 @@ Verified by the owner in Alfred 6 on 2026-12-12: `cheat` lists the sheets, `chea
 # Differences from the legacy workflow
 
 - The matcher differs from the legacy filter, see [matcher](matcher.md).
-- No "open in editor" modifier yet, and no icons on notices.
+- No icons on notices.
+- Open in editor works for global search too, unlike the legacy workflow.
 
 [^grammar]: Legacy query grammar
 [^alfred-json]: Alfred Script Filter JSON format

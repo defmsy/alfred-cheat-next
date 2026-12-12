@@ -12,11 +12,11 @@ sources:
     author: "human:wayneyaoo"
 ---
 
-Each item says what the legacy does. The decision (fix or keep) is open until a decision record says otherwise. Quirks 3 and 11 are fixed in the rewrite ([decision 0005](../decisions/0005-sheet-parser-behaviour.md)), and so are 2 and 8 ([decision 0006](../decisions/0006-sheet-discovery-behaviour.md)) and 12 ([decision 0009](../decisions/0009-matcher-behaviour.md)).
+Each item says what the legacy does. The decision (fix or keep) is open until a decision record says otherwise. Quirks 3 and 11 are fixed in the rewrite ([decision 0005](../decisions/0005-sheet-parser-behaviour.md)), and so are 2 and 8 ([decision 0006](../decisions/0006-sheet-discovery-behaviour.md)) 12 ([decision 0009](../decisions/0009-matcher-behaviour.md)) and 1 ([decision 0010](../decisions/0010-open-in-editor-with-system-default-app.md)).
 
 | # | Quirk | Where |
 | :-- | :-- | :-- |
-| 1 | In global search (`-s`), the `cmd` "open in editor" modifier gets `arg=None`, because it looks up the sheet by a `None` name. Opening the file does nothing. Entries do not carry their sheet of origin. | `lib/options.py`, `searchInSheetByKeyword` |
+| 1 | **Fixed (0010).** In global search (`-s`), the `cmd` "open in editor" modifier gets `arg=None`, because it looks up the sheet by a `None` name. Opening the file does nothing. Entries do not carry their sheet of origin. | `lib/options.py`, `searchInSheetByKeyword` |
 | 2 | **Fixed (0006).** Duplicate sheet names across directories: the sheet list holds both, the name-to-path map keeps only the last file walked. Which one wins depends on directory order. | `lib/parser.py`, `_enumAvailableSheets` |
 | 3 | **Fixed (0005).** `#` is removed everywhere in a comment, so `# use C# here` loses the second `#`. | `lib/parser.py`, `__parseSheet` |
 | 4 | A one-line entry is dropped silently. There is no way to see which part of a sheet failed to parse. | `lib/parser.py`, `__parseSheet` |

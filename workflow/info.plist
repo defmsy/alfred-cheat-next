@@ -28,6 +28,16 @@
 				<key>vitoclose</key>
 				<false/>
 			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>81A5C818-641D-4518-BDA0-9FAF5D95DA75</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Open in editor</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
 		</array>
 	</dict>
 	<key>createdby</key>
@@ -129,11 +139,33 @@
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>openwith</key>
+				<string></string>
+				<key>sourcefile</key>
+				<string></string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openfile</string>
+			<key>uid</key>
+			<string>81A5C818-641D-4518-BDA0-9FAF5D95DA75</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>Go rewrite of alfred-cheat. Source and docs: https://github.com/defmsy/alfred-cheat-next</string>
 	<key>uidata</key>
 	<dict>
+		<key>81A5C818-641D-4518-BDA0-9FAF5D95DA75</key>
+		<dict>
+			<key>xpos</key>
+			<real>400</real>
+			<key>ypos</key>
+			<real>300</real>
+		</dict>
 		<key>EC11F2F4-D3BA-4766-8B03-F20D9276F918</key>
 		<dict>
 			<key>xpos</key>

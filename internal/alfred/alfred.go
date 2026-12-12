@@ -15,6 +15,17 @@ type Item struct {
 	Arg          string `json:"arg,omitempty"`
 	Autocomplete string `json:"autocomplete,omitempty"`
 	Text         *Text  `json:"text,omitempty"`
+	// Mods changes the item while a modifier key is held, keyed by the key name.
+	Mods map[string]Mod `json:"mods,omitempty"`
+}
+
+// ModCmd is the key of the Cmd modifier in Item.Mods.
+const ModCmd = "cmd"
+
+// Mod is how an item looks and what it passes on while a modifier is held.
+type Mod struct {
+	Arg      string `json:"arg,omitempty"`
+	Subtitle string `json:"subtitle,omitempty"`
 }
 
 // Text sets what Alfred copies (Cmd+C) and shows in Large Type (Cmd+L) for an

@@ -27,6 +27,11 @@ func TestEncode(t *testing.T) {
 			Response{Items: []Item{{Title: "t", Text: &Text{Copy: "c", LargeType: "l"}}}},
 			`{"items":[{"title":"t","text":{"copy":"c","largetype":"l"}}]}`,
 		},
+		{
+			"modifier",
+			Response{Items: []Item{{Title: "t", Mods: map[string]Mod{ModCmd: {Arg: "/p", Subtitle: "open"}}}}},
+			`{"items":[{"title":"t","mods":{"cmd":{"arg":"/p","subtitle":"open"}}}]}`,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

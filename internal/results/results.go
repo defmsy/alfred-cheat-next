@@ -9,7 +9,6 @@ import (
 	"github.com/defmsy/alfred-cheat-next/internal/library"
 	"github.com/defmsy/alfred-cheat-next/internal/match"
 	"github.com/defmsy/alfred-cheat-next/internal/query"
-	"github.com/defmsy/alfred-cheat-next/internal/sheet"
 )
 
 // Build answers q from sheets, which must be sorted by name.
@@ -77,7 +76,7 @@ func searchAll(keyword string, sheets []library.Sheet) alfred.Response {
 // sheetEntry is an entry together with the name of the sheet it comes from.
 type sheetEntry struct {
 	sheet string
-	sheet.Entry
+	library.Entry
 }
 
 func searchResults(keyword string, entries []sheetEntry, showSheet bool) alfred.Response {
@@ -129,6 +128,7 @@ func sheetItems(sheets []library.Sheet) alfred.Response {
 			Title:        s.Name,
 			Subtitle:     entryCount(len(s.Entries)),
 			Autocomplete: s.Name,
+			Mods:         openInEditor(s.Files[0]),
 		})
 	}
 	return alfred.Response{Items: items}
@@ -152,8 +152,9 @@ func entryItems(s library.Sheet) alfred.Response {
 	return alfred.Response{Items: items}
 }
 
-// entryItem is an actionable item: Enter pastes the command.
-func entryItem(entry sheet.Entry) alfred.Item {
+// entryItem is an actionable item: Enter pastes the command, Cmd+Enter opens
+// its sheet file.
+func entryItem(entry library.Entry) alfred.Item {
 	return alfred.Item{
 		Title:    entry.Command,
 		Subtitle: entry.Comment,
@@ -162,6 +163,15 @@ func entryItem(entry sheet.Entry) alfred.Item {
 			Copy:      entry.Command,
 			LargeType: largeType(entry.Command, entry.Comment),
 		},
+		Mods: openInEditor(entry.File),
+	}
+}
+
+// openInEditor makes Cmd+Enter pass the path of file to the workflow's Open
+// File action, which opens it in the application macOS associates with it.
+func openInEditor(file string) map[string]alfred.Mod {
+	return map[string]alfred.Mod{
+		alfred.ModCmd: {Arg: file, Subtitle: "Open in editor"},
 	}
 }
 

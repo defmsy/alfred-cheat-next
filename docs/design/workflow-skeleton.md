@@ -29,7 +29,7 @@ A Script Filter workflow that runs a Go binary. This document covers the layout,
 
 # Alfred wiring
 
-- One **Script Filter**, keyword `cheat`, argument optional, bundle id `me.mounsamy.alfred-cheat-next`, connected to **Copy to Clipboard** (auto-paste) and a notification. See [query handling](query-handling.md).
+- One **Script Filter**, keyword `cheat`, argument optional, bundle id `me.mounsamy.alfred-cheat-next`, connected to **Copy to Clipboard** (auto-paste) and a notification, and, for Cmd, to **Open File**. See [query handling](query-handling.md).
 - Inline bash script `./cheat "$1"` with `scriptargtype` 1 (input as argv). Alfred prefers argv over `{query}` because it needs no escaping.[^alfred-script-filter] Scripts run from the workflow folder, so the binary sits next to `info.plist`.
 - The workflow configuration has one field, the sheet directory. See [configuration](configuration.md).
 - "Alfred filters results" is off: the Go code does its own matching, as the legacy workflow did.

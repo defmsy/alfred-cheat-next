@@ -57,7 +57,7 @@ func discover(t *testing.T, root string) []Sheet {
 
 func TestDiscoverNamesAndEntries(t *testing.T) {
 	root := t.TempDir()
-	writeFile(t, root, "tar", entryText("extract", "tar xzf a.tgz"))
+	tarFile := writeFile(t, root, "tar", entryText("extract", "tar xzf a.tgz"))
 	writeFile(t, root, "nmap", entryText("scan", "nmap -sV host"))
 
 	sheets := discover(t, root)
@@ -65,7 +65,7 @@ func TestDiscoverNamesAndEntries(t *testing.T) {
 	if got, want := names(sheets), []string{"nmap", "tar"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("names = %v, want %v (sorted)", got, want)
 	}
-	want := []sheet.Entry{{Comment: "extract", Command: "tar xzf a.tgz"}}
+	want := []Entry{{Entry: sheet.Entry{Comment: "extract", Command: "tar xzf a.tgz"}, File: tarFile}}
 	if got := sheets[1].Entries; !reflect.DeepEqual(got, want) {
 		t.Errorf("tar entries = %#v, want %#v", got, want)
 	}
@@ -96,10 +96,10 @@ func TestDiscoverMergesSameNameInWalkOrder(t *testing.T) {
 	if got, want := sheets[0].Files, []string{first, second, third}; !reflect.DeepEqual(got, want) {
 		t.Errorf("files = %v, want %v", got, want)
 	}
-	if got, want := sheets[0].Entries, []sheet.Entry{
-		{Comment: "first", Command: "tar 1"},
-		{Comment: "second", Command: "tar 2"},
-		{Comment: "third", Command: "tar 3"},
+	if got, want := sheets[0].Entries, []Entry{
+		{Entry: sheet.Entry{Comment: "first", Command: "tar 1"}, File: first},
+		{Entry: sheet.Entry{Comment: "second", Command: "tar 2"}, File: second},
+		{Entry: sheet.Entry{Comment: "third", Command: "tar 3"}, File: third},
 	}; !reflect.DeepEqual(got, want) {
 		t.Errorf("entries = %#v, want %#v", got, want)
 	}

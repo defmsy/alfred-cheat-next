@@ -10,15 +10,29 @@ import (
 	"github.com/defmsy/alfred-cheat-next/internal/sheet"
 )
 
+// inFile gives every entry the same source file.
+func inFile(file string, entries ...sheet.Entry) []library.Entry {
+	var result []library.Entry
+	for _, entry := range entries {
+		result = append(result, library.Entry{Entry: entry, File: file})
+	}
+	return result
+}
+
+// openMod is the Cmd modifier every item carries to open file.
+func openMod(file string) map[string]alfred.Mod {
+	return map[string]alfred.Mod{alfred.ModCmd: {Arg: file, Subtitle: "Open in editor"}}
+}
+
 func testSheets() []library.Sheet {
 	return []library.Sheet{
-		{Name: "empty"},
-		{Name: "nmap", Entries: []sheet.Entry{{Comment: "scan", Command: "nmap -sV host"}}},
-		{Name: "tar", Entries: []sheet.Entry{
-			{Comment: "extract", Command: "tar xzf a.tgz"},
-			{Comment: "", Command: "tar tf a.tgz"},
-		}},
-		{Name: "Tarball", Entries: []sheet.Entry{{Comment: "c", Command: "x"}, {Comment: "d", Command: "y"}}},
+		{Name: "empty", Files: []string{"/s/empty"}},
+		{Name: "nmap", Files: []string{"/s/nmap"}, Entries: inFile("/s/nmap", sheet.Entry{Comment: "scan", Command: "nmap -sV host"})},
+		{Name: "tar", Files: []string{"/s/tar", "/s/more/tar"}, Entries: append(
+			inFile("/s/tar", sheet.Entry{Comment: "extract", Command: "tar xzf a.tgz"}),
+			inFile("/s/more/tar", sheet.Entry{Comment: "", Command: "tar tf a.tgz"})...,
+		)},
+		{Name: "Tarball", Files: []string{"/s/Tarball"}, Entries: inFile("/s/Tarball", sheet.Entry{Comment: "c", Command: "x"}, sheet.Entry{Comment: "d", Command: "y"})},
 	}
 }
 
@@ -34,10 +48,11 @@ func TestListSheets(t *testing.T) {
 	got := Build(query.Query{Kind: query.ListSheets}, testSheets())
 
 	want := []alfred.Item{
-		{Title: "empty", Subtitle: "0 entries", Autocomplete: "empty"},
-		{Title: "nmap", Subtitle: "1 entry", Autocomplete: "nmap"},
-		{Title: "tar", Subtitle: "2 entries", Autocomplete: "tar"},
-		{Title: "Tarball", Subtitle: "2 entries", Autocomplete: "Tarball"},
+		{Title: "empty", Subtitle: "0 entries", Autocomplete: "empty", Mods: openMod("/s/empty")},
+		{Title: "nmap", Subtitle: "1 entry", Autocomplete: "nmap", Mods: openMod("/s/nmap")},
+		// A sheet made of several files opens the first one.
+		{Title: "tar", Subtitle: "2 entries", Autocomplete: "tar", Mods: openMod("/s/tar")},
+		{Title: "Tarball", Subtitle: "2 entries", Autocomplete: "Tarball", Mods: openMod("/s/Tarball")},
 	}
 	if !reflect.DeepEqual(got.Items, want) {
 		t.Errorf("got  %+v\nwant %+v", got.Items, want)
@@ -62,10 +77,13 @@ func TestFindSheetByExactName(t *testing.T) {
 		{
 			Title: "tar xzf a.tgz", Subtitle: "extract", Arg: "tar xzf a.tgz",
 			Text: &alfred.Text{Copy: "tar xzf a.tgz", LargeType: "tar xzf a.tgz\n\nextract"},
+			Mods: openMod("/s/tar"),
 		},
 		{
+			// Each entry opens the file it came from, not the first file of the sheet.
 			Title: "tar tf a.tgz", Arg: "tar tf a.tgz",
 			Text: &alfred.Text{Copy: "tar tf a.tgz", LargeType: "tar tf a.tgz"},
+			Mods: openMod("/s/more/tar"),
 		},
 	}
 	if !reflect.DeepEqual(got.Items, want) {
@@ -85,7 +103,7 @@ func TestFindSheetByExactNameWithoutEntries(t *testing.T) {
 }
 
 func TestFindSheetByName(t *testing.T) {
-	sheets := append(testSheets(), library.Sheet{Name: "\u00c9clair"})
+	sheets := append(testSheets(), library.Sheet{Name: "\u00c9clair", Files: []string{"/s/eclair"}})
 	tests := []struct {
 		name string
 		word string
@@ -129,6 +147,7 @@ func TestSearchInOneSheet(t *testing.T) {
 	want := []alfred.Item{{
 		Title: "tar xzf a.tgz", Subtitle: "extract", Arg: "tar xzf a.tgz",
 		Text: &alfred.Text{Copy: "tar xzf a.tgz", LargeType: "tar xzf a.tgz\n\nextract"},
+		Mods: openMod("/s/tar"),
 	}}
 	if !reflect.DeepEqual(got.Items, want) {
 		t.Errorf("got  %+v\nwant %+v", got.Items, want)
@@ -171,8 +190,8 @@ func TestSearchInOneSheetNeedsEveryWord(t *testing.T) {
 
 func TestSearchAllNamesTheSheetOfEachResult(t *testing.T) {
 	sheets := []library.Sheet{
-		{Name: "a", Entries: []sheet.Entry{{Comment: "scan hosts", Command: "nmap host"}}},
-		{Name: "b", Entries: []sheet.Entry{{Comment: "", Command: "scan-tool"}}},
+		{Name: "a", Files: []string{"/s/a"}, Entries: inFile("/s/a", sheet.Entry{Comment: "scan hosts", Command: "nmap host"})},
+		{Name: "b", Files: []string{"/s/b"}, Entries: inFile("/s/b", sheet.Entry{Comment: "", Command: "scan-tool"})},
 	}
 
 	got := Build(query.Query{Kind: query.SearchAll, Keyword: "scan"}, sheets)
@@ -184,12 +203,15 @@ func TestSearchAllNamesTheSheetOfEachResult(t *testing.T) {
 	if got.Items[0].Arg != "nmap host" {
 		t.Errorf("arg = %q, want the command", got.Items[0].Arg)
 	}
+	if !reflect.DeepEqual(got.Items[0].Mods, openMod("/s/a")) {
+		t.Errorf("mods = %+v, want to open the file of the entry's own sheet", got.Items[0].Mods)
+	}
 }
 
 func TestSearchAllRanksAcrossSheets(t *testing.T) {
 	sheets := []library.Sheet{
-		{Name: "a", Entries: []sheet.Entry{{Comment: "has scan inside: xscanx", Command: "one"}}},
-		{Name: "b", Entries: []sheet.Entry{{Comment: "scan", Command: "two"}}},
+		{Name: "a", Files: []string{"/s/a"}, Entries: inFile("/s/a", sheet.Entry{Comment: "has scan inside: xscanx", Command: "one"})},
+		{Name: "b", Files: []string{"/s/b"}, Entries: inFile("/s/b", sheet.Entry{Comment: "scan", Command: "two"})},
 	}
 
 	got := Build(query.Query{Kind: query.SearchAll, Keyword: "scan"}, sheets)
@@ -208,7 +230,7 @@ func TestSearchAllWithoutMatch(t *testing.T) {
 }
 
 func TestSearchAllIgnoresAccents(t *testing.T) {
-	sheets := []library.Sheet{{Name: "fr", Entries: []sheet.Entry{{Comment: "\u00e9crire un fichier", Command: "tee f"}}}}
+	sheets := []library.Sheet{{Name: "fr", Files: []string{"/s/fr"}, Entries: inFile("/s/fr", sheet.Entry{Comment: "\u00e9crire un fichier", Command: "tee f"})}}
 
 	got := Build(query.Query{Kind: query.SearchAll, Keyword: "ecrire"}, sheets)
 

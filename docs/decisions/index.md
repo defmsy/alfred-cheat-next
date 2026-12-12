@@ -2,6 +2,7 @@
 
 * [0001 Rewrite in Go](0001-rewrite-in-go.md) - Rebuild the workflow as a Go binary.
 * [0002 MIT license](0002-mit-license.md) - License of the repository and of the docs bundle.
+* [0010 Open in editor with the system default app](0010-open-in-editor-with-system-default-app.md) - Cmd+Enter opens the sheet file in the macOS default app.
 * [0009 Matcher behaviour](0009-matcher-behaviour.md) - Own matcher, accents folded via x/text, no threshold, scattered letters for names.
 * [0008 Query handling, first increment](0008-query-handling-increment-a.md) - Exact lookups and paste first, fuzzy matcher second.
 * [0007 Configuration through an Alfred workflow variable](0007-configuration-through-alfred-workflow-variable.md) - Sheet directory is a Configure Workflow field read from the environment.
