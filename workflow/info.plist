@@ -79,7 +79,29 @@
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
-	<array/>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>filtermode</key>
+				<integer>1</integer>
+				<key>placeholder</key>
+				<string>~/.cheat</string>
+				<key>required</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>The folder that holds your plain-text cheat sheets. Every file in it, and in its sub-folders, is a sheet named after the file.</string>
+			<key>label</key>
+			<string>Cheat sheet folder</string>
+			<key>type</key>
+			<string>filepicker</string>
+			<key>variable</key>
+			<string>sheets_dir</string>
+		</dict>
+	</array>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>

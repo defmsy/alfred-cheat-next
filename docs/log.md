@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Update**: Recorded the verified folder-only file picker (`filtermode` 1) in [configuration](design/configuration.md).
+* **Creation**: Documented [configuration](design/configuration.md) and recorded [decision 0007](decisions/0007-configuration-through-alfred-workflow-variable.md); the placeholder item now reports the sheet count.
 * **Creation**: Documented [sheet discovery](design/sheet-discovery.md) and recorded [decision 0006](decisions/0006-sheet-discovery-behaviour.md); marked quirks 2 and 8 as fixed.
 * **Creation**: Documented the [sheet parser](design/sheet-parser.md) and recorded [decision 0005](decisions/0005-sheet-parser-behaviour.md); marked quirks 3 and 11 as fixed.
 * **Update**: Added CI, CodeQL, OpenSSF Scorecard, license and Go version badges to the README.

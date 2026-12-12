@@ -46,6 +46,6 @@ Parser      -> workflow.filter
 # Design points to revisit in Go
 
 - Python is invoked per keystroke, so start-up time dominates. A Go binary removes that cost.
-- Pickled config couples the workflow to a Python library. Alfred workflow variables or a small file in the workflow data directory are the likely replacements. Not decided yet.
+- Pickled config couples the workflow to a Python library. Replaced by an Alfred workflow variable, see [decision 0007](../decisions/0007-configuration-through-alfred-workflow-variable.md).
 
 [^legacy-code]: alfred-cheat 1.2.2 (archived upstream, commit 0ebb92c)

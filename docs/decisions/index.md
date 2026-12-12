@@ -2,6 +2,7 @@
 
 * [0001 Rewrite in Go](0001-rewrite-in-go.md) - Rebuild the workflow as a Go binary.
 * [0002 MIT license](0002-mit-license.md) - License of the repository and of the docs bundle.
+* [0007 Configuration through an Alfred workflow variable](0007-configuration-through-alfred-workflow-variable.md) - Sheet directory is a Configure Workflow field read from the environment.
 * [0006 Sheet discovery behaviour](0006-sheet-discovery-behaviour.md) - Merge same-name sheets, skip non-text and backups, follow links.
 * [0005 Sheet parser behaviour](0005-sheet-parser-behaviour.md) - Keep # inside comments, white-space-only lines separate entries.
 * [0004 Quality and security tooling](0004-quality-and-security-tooling.md) - GitHub-native free tools, pinned actions, ruleset on main.

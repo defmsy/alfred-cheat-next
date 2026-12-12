@@ -32,7 +32,7 @@ make lint      # golangci-lint (also: make vuln, make actionlint)
 make package   # dist/alfred-cheat-next.alfredworkflow (universal binary)
 ```
 
-Double-click the `.alfredworkflow` file to import it into Alfred, then type `cheat`. Disable the legacy alfred-cheat workflow first: both use the keyword `cheat`.
+Double-click the `.alfredworkflow` file to import it into Alfred. Alfred asks for your cheat sheet folder (change it later with **Configure Workflow…** on the workflow). Then type `cheat`. Disable the legacy alfred-cheat workflow first: both use the keyword `cheat`.
 
 ## Documentation
 

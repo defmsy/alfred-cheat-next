@@ -1,5 +1,6 @@
 # Design
 
+* [Configuration](configuration.md) - How the sheet directory is set in Alfred and read by the binary.
 * [Sheet discovery](sheet-discovery.md) - How internal/library finds sheet files and combines same-name ones.
 * [Sheet parser](sheet-parser.md) - How internal/sheet turns sheet text into entries and where it differs from legacy.
 * [Quality and security tooling](quality-and-security.md) - Free CI, lint, vulnerability and supply-chain tools and their rules.
