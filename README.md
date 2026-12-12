@@ -10,7 +10,7 @@ A Go rewrite of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat), the A
 
 The original is archived and unmaintained (its author moved to Linux). This project keeps its idea and its sheet format, and rebuilds the engine in Go.
 
-> **Status: usable, not released.** `cheat` lists your sheets, lists and searches the entries of a sheet, searches all sheets and pastes the entry you pick. Cmd+Enter opens the sheet file in your default app. There is no release yet.
+> **Status: usable, first release pending.** `cheat` lists your sheets, lists and searches the entries of a sheet, searches all sheets and pastes the entry you pick. Cmd+Enter opens the sheet file in your default app. There is no release yet.
 
 ## What it will do
 
@@ -21,6 +21,24 @@ Same behaviour as the original, once finished, as a single Go binary with no Pyt
 - Press Enter to paste an entry, or Cmd+Enter to open its sheet file in your default app.
 
 The original sheet format (a comment block, then the command, entries separated by a blank line) stays valid, so existing sheets keep working.
+
+## Install
+
+Download the latest release from the [Releases page](https://github.com/defmsy/alfred-cheat-next/releases): `alfred-cheat-next-X.Y.Z.alfredworkflow`, `checksums.txt` and `sbom.spdx.json`. Needs Alfred 6 (the only version tested).
+
+```sh
+# in the folder you downloaded to
+shasum -a 256 -c checksums.txt
+gh attestation verify alfred-cheat-next-X.Y.Z.alfredworkflow --repo defmsy/alfred-cheat-next
+```
+
+The workflow is **not signed or notarized**. macOS blocks the binary of a downloaded, unsigned workflow, and Alfred then shows no results. After you have checked the file as above, clear the download flag **before** you import it:
+
+```sh
+xattr -d com.apple.quarantine alfred-cheat-next-X.Y.Z.alfredworkflow
+```
+
+Then double-click the file to import it, choose your cheat sheet folder, and disable the legacy alfred-cheat workflow if you have it (both use the keyword `cheat`).
 
 ## Build
 

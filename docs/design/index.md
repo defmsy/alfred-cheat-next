@@ -1,5 +1,6 @@
 # Design
 
+* [Release process](release.md) - From a version tag to a draft release with checksums, SBOM and attestations.
 * [Matcher](matcher.md) - How sheet names and entries are ranked against what the user types.
 * [Query handling](query-handling.md) - How typed text becomes Alfred items, and what works before the matcher.
 * [Configuration](configuration.md) - How the sheet directory is set in Alfred and read by the binary.

@@ -42,7 +42,7 @@ sources:
 # Not set up
 
 - Coverage services (Codecov, Coveralls): CI prints the total coverage instead.
-- Fuzzing, release signing, SBOM and build provenance: wait for the parser and the first release. See [decision 0004](../decisions/0004-quality-and-security-tooling.md).
+- Release signing: not done on purpose, see [decision 0011](../decisions/0011-unsigned-release.md). SBOM and build provenance are produced by the [release process](release.md).
 - OpenSSF Best Practices badge: the passing level fits this setup. Silver needs 80% coverage and documented governance.[^bp-criteria] Gold needs two unassociated contributors, so it is out of reach for a solo project.
 
 # Verified

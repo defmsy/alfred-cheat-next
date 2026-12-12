@@ -28,7 +28,7 @@ The repository is public on GitHub, unlike the owner's Forgejo-hosted projects, 
 # Open
 
 - Fuzz test for the sheet parser.
-- Release tooling: GoReleaser, checksums, SBOM, signing and build provenance.
+- Release tooling: decided in [decision 0011](0011-unsigned-release.md); a ruleset for release tags follows the first release.
 - OpenSSF Best Practices badge (passing level) and Scorecard badge in the README.
 - Required status checks on `main`.
 

@@ -28,7 +28,7 @@ Details are in the [workflow skeleton](../design/workflow-skeleton.md).[^skeleto
 
 # Open
 
-- Signing and notarization of released binaries.
+- Signing and notarization of released binaries: decided against for now, see [decision 0011](0011-unsigned-release.md).
 - Minimum supported Alfred version. Only Alfred 6 is tested.
 - Workflow icon.
 

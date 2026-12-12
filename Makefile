@@ -1,6 +1,8 @@
 # Build, test and package the Alfred workflow. macOS only (needs lipo and zip).
 
 BIN      := cheat
+# Written into the workflow's info.plist. The release workflow passes the tag.
+VERSION  ?= 0.0.0
 DIST     := dist
 STAGE    := $(DIST)/workflow
 WORKFLOW := $(DIST)/alfred-cheat-next.alfredworkflow
@@ -47,6 +49,7 @@ package:
 	lipo -create -output $(STAGE)/$(BIN) $(DIST)/$(BIN)-arm64 $(DIST)/$(BIN)-amd64
 	rm $(DIST)/$(BIN)-arm64 $(DIST)/$(BIN)-amd64
 	cp workflow/info.plist $(STAGE)/info.plist
+	plutil -replace version -string $(VERSION) $(STAGE)/info.plist
 	plutil -lint $(STAGE)/info.plist
 	cd $(STAGE) && zip -qr ../alfred-cheat-next.alfredworkflow .
 	@echo "built $(WORKFLOW)"

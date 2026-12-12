@@ -33,3 +33,4 @@ go.work.sum
 # Tooling output (graphify, scratch)
 graphify-out/
 tmp/
+/release/

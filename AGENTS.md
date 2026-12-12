@@ -31,7 +31,7 @@ The legacy source is not in this repo. A local clone is at `~/Projects/open-sour
   - No speculative code: no unused parameters, interfaces with one implementation, options or layers that nothing needs yet (YAGNI). Duplicate once, abstract on the third use.
   - Tests are table-driven, named for the behaviour they pin, and the first documentation of the rules. Add a fuzz test for every parser of untrusted text.
 - **Increments:** small, one reviewable step at a time. Show a design for approval before building anything non-trivial. Settle small choices yourself and state them in one line.
-- **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) and `make lint` before reporting a step done, `make vuln` when dependencies change, `make fuzz` after touching a parser, `make package` when the workflow or plist changes, and `make actionlint` after editing a GitHub workflow.
+- **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) and `make lint` before reporting a step done, `make vuln` when dependencies change, `make fuzz` after touching a parser, `make package` when the workflow or plist changes, and `make actionlint` after editing a GitHub workflow. Never push a release tag unless the owner asks.
 - **CI and security:** see `docs/design/quality-and-security.md`. Pin every GitHub Action by commit SHA, keep top-level workflow `permissions` at `contents: read`, and keep tool versions in the `Makefile` and `ci.yml` identical.
 - **Commits:** one concern per commit. Do not push, tag or open PRs unless asked.
 - **No secrets** in the repo. Sheet content is user data: never log it beyond what a test needs.
@@ -45,10 +45,10 @@ The docs are part of the deliverable, not an afterthought.
 - Update the `index.md` of the directory when you add or remove a concept.
 - Concept files need frontmatter with at least `type`. Agent-written content records `generated: { by: "<producer>/<version>", at: "<RFC 3339 instant>" }`. Never write a `verified` entry with a `human:` actor: only the owner confirms content.
 - Validate before finishing a docs change. The checker is OKF's `skills/okf-generate/scripts/validate.py`:
-  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 27 files, 0 errors, 0 warnings.
+  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 29 files, 0 errors, 0 warnings.
 
 ## Next steps
 
-1. A first release: GoReleaser, checksums, SBOM and signing, and the notarization question (see `docs/decisions/0004-quality-and-security-tooling.md`).
+1. The first release: push the tag `v0.1.0`, check the draft (see "Plan for the first tag" in `docs/design/release.md`), publish it, then add a ruleset for `v*` tags. The release workflow has not run yet.
 
 Order and scope are the owner's call: ask before starting any step.

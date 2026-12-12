@@ -45,7 +45,7 @@ A Script Filter workflow that runs a Go binary. This document covers the layout,
 - Verified: `go vet`, `go test -race`, `plutil -lint`, the zip contents and permissions, and running the unpacked `./cheat "$1"` under bash from its folder.
 - Verified by the owner (2026-12-12, Alfred 6): the `.alfredworkflow` imports, and typing `cheat tar` shows the placeholder item with the query in its subtitle. The package was built and opened locally, so it carried no download quarantine flag.
 - Not verified: other Alfred versions, and a package downloaded from a release.
-- Not handled yet: code signing and notarization. A binary downloaded from a release may be quarantined by macOS. See [decision 0003](../decisions/0003-workflow-wiring-and-packaging.md).
+- Not done on purpose: code signing and notarization. A downloaded package is quarantined and its binary is killed until the user clears the flag. See [release process](release.md).
 
 [^alfred-json]: Alfred Script Filter JSON format
 [^alfred-script-filter]: Alfred Script Filter input

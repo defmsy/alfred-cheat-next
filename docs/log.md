@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Creation**: Documented the [release process](design/release.md) and recorded [decision 0011](decisions/0011-unsigned-release.md); added the release workflow.
 * **Update**: Recorded the owner's Alfred 6 check of open-in-editor in [decision 0010](decisions/0010-open-in-editor-with-system-default-app.md).
 * **Creation**: Recorded [decision 0010](decisions/0010-open-in-editor-with-system-default-app.md); entries remember their file and Cmd+Enter opens it.
 * **Update**: Recorded the owner's Alfred 6 check of keyword search in [matcher](design/matcher.md).
