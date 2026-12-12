@@ -10,15 +10,15 @@ A Go rewrite of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat), the A
 
 The original is archived and unmaintained (its author moved to Linux). This project keeps its idea and its sheet format, and rebuilds the engine in Go.
 
-> **Status: skeleton.** The Alfred workflow builds and runs, but `cheat` only shows a placeholder item. Sheet search is not implemented yet.
+> **Status: browsing works, search does not.** `cheat` lists your sheets, lists the entries of a sheet and pastes the one you pick. Fuzzy search (`cheat <sheet> <keyword>`, `cheat -s <keyword>`) is not implemented yet.
 
 ## What it will do
 
-Same behaviour as the original, as a single Go binary with no Python runtime:
+Same behaviour as the original, once finished, as a single Go binary with no Python runtime:
 
 - Point it at a directory of cheat sheets (plain text files named after the command, e.g. `tar`, `nmap`).
 - Type `cheat` in Alfred to list sheets, `cheat <sheet>` to list its entries, `cheat <sheet> <keyword>` to search one sheet, `cheat -s <keyword>` to search all of them.
-- Press Enter to paste an entry, or use the modifier to open the sheet in your editor.
+- Press Enter to paste an entry. A modifier to open the sheet in your editor is planned.
 
 The original sheet format (a comment block, then the command, entries separated by a blank line) stays valid, so existing sheets keep working.
 

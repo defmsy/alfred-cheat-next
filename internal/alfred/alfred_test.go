@@ -22,6 +22,11 @@ func TestEncode(t *testing.T) {
 			Response{Items: []Item{{Title: "t", Subtitle: "s", Arg: "a", Autocomplete: "c"}}},
 			`{"items":[{"title":"t","subtitle":"s","arg":"a","autocomplete":"c"}]}`,
 		},
+		{
+			"text fields",
+			Response{Items: []Item{{Title: "t", Text: &Text{Copy: "c", LargeType: "l"}}}},
+			`{"items":[{"title":"t","text":{"copy":"c","largetype":"l"}}]}`,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

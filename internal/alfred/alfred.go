@@ -14,6 +14,14 @@ type Item struct {
 	Subtitle     string `json:"subtitle,omitempty"`
 	Arg          string `json:"arg,omitempty"`
 	Autocomplete string `json:"autocomplete,omitempty"`
+	Text         *Text  `json:"text,omitempty"`
+}
+
+// Text sets what Alfred copies (Cmd+C) and shows in Large Type (Cmd+L) for an
+// item. Alfred uses Arg when a field is empty.
+type Text struct {
+	Copy      string `json:"copy,omitempty"`
+	LargeType string `json:"largetype,omitempty"`
 }
 
 // Response is the top-level Script Filter object.

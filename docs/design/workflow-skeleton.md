@@ -16,7 +16,7 @@ sources:
 
 # What exists
 
-A Script Filter workflow that runs a Go binary and shows one non-actionable item. The item reports how many sheets the configured directory holds; the binary does not search them yet. The legacy behaviour it will grow into is in [query grammar](../legacy/query-grammar.md) and [sheet format](../legacy/sheet-format.md).
+A Script Filter workflow that runs a Go binary. This document covers the layout, the Alfred wiring and the packaging. What the binary answers is in [query handling](query-handling.md). The legacy behaviour it will grow into is in [query grammar](../legacy/query-grammar.md) and [sheet format](../legacy/sheet-format.md).
 
 # Layout
 
@@ -29,7 +29,7 @@ A Script Filter workflow that runs a Go binary and shows one non-actionable item
 
 # Alfred wiring
 
-- One **Script Filter**, keyword `cheat`, argument optional, bundle id `me.mounsamy.alfred-cheat-next`.
+- One **Script Filter**, keyword `cheat`, argument optional, bundle id `me.mounsamy.alfred-cheat-next`, connected to **Copy to Clipboard** (auto-paste) and a notification. See [query handling](query-handling.md).
 - Inline bash script `./cheat "$1"` with `scriptargtype` 1 (input as argv). Alfred prefers argv over `{query}` because it needs no escaping.[^alfred-script-filter] Scripts run from the workflow folder, so the binary sits next to `info.plist`.
 - The workflow configuration has one field, the sheet directory. See [configuration](configuration.md).
 - "Alfred filters results" is off: the Go code does its own matching, as the legacy workflow did.

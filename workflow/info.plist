@@ -5,7 +5,31 @@
 	<key>bundleid</key>
 	<string>me.mounsamy.alfred-cheat-next</string>
 	<key>connections</key>
-	<dict/>
+	<dict>
+		<key>EC11F2F4-D3BA-4766-8B03-F20D9276F918</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>5A8B3FE3-8F09-4226-8B87-4A51DD17FEFC</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>DDB2A3E7-5ACA-4263-8118-447722F5DCB1</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
 	<key>createdby</key>
 	<string>Jean-Luc Mounsamy</string>
 	<key>description</key>
@@ -65,6 +89,46 @@
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<true/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<true/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>5A8B3FE3-8F09-4226-8B87-4A51DD17FEFC</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<true/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>command "{query}" pasted</string>
+				<key>title</key>
+				<string>Success</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>DDB2A3E7-5ACA-4263-8118-447722F5DCB1</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>Go rewrite of alfred-cheat. Source and docs: https://github.com/defmsy/alfred-cheat-next</string>
@@ -76,6 +140,20 @@
 			<real>100</real>
 			<key>ypos</key>
 			<real>100</real>
+		</dict>
+		<key>5A8B3FE3-8F09-4226-8B87-4A51DD17FEFC</key>
+		<dict>
+			<key>xpos</key>
+			<real>400</real>
+			<key>ypos</key>
+			<real>20</real>
+		</dict>
+		<key>DDB2A3E7-5ACA-4263-8118-447722F5DCB1</key>
+		<dict>
+			<key>xpos</key>
+			<real>400</real>
+			<key>ypos</key>
+			<real>160</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>

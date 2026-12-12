@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Update**: Recorded the owner's Alfred 6 check of listing and paste in [query handling](design/query-handling.md).
+* **Creation**: Documented [query handling](design/query-handling.md) and recorded [decision 0008](decisions/0008-query-handling-increment-a.md); added the paste action to the workflow.
 * **Update**: Recorded the verified folder-only file picker (`filtermode` 1) in [configuration](design/configuration.md).
 * **Creation**: Documented [configuration](design/configuration.md) and recorded [decision 0007](decisions/0007-configuration-through-alfred-workflow-variable.md); the placeholder item now reports the sheet count.
 * **Creation**: Documented [sheet discovery](design/sheet-discovery.md) and recorded [decision 0006](decisions/0006-sheet-discovery-behaviour.md); marked quirks 2 and 8 as fixed.
