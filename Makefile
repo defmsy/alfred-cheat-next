@@ -10,7 +10,7 @@ GOLANGCI_LINT := github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 GOVULNCHECK   := golang.org/x/vuln/cmd/govulncheck@v1.11.0
 ACTIONLINT    := github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 
-.PHONY: all test vet lint vuln actionlint build package clean
+.PHONY: all test vet lint vuln actionlint fuzz build package clean
 
 all: vet test build
 
@@ -19,6 +19,10 @@ vet:
 
 test:
 	go test -race ./...
+
+# Run every fuzz target for 30 seconds each. Seeds also run in `make test`.
+fuzz:
+	go test ./internal/sheet -run '^$$' -fuzz '^FuzzParse$$' -fuzztime 30s
 
 lint:
 	go run $(GOLANGCI_LINT) run ./...

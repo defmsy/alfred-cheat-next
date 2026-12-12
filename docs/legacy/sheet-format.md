@@ -55,8 +55,8 @@ Result: an ordered list of `{comment, command}` pairs per sheet.
 
 # Notes for the rewrite
 
-- Step 4 removes `#` anywhere in the comment, not only at line start. Decide whether to keep that. See [known quirks](known-quirks.md).
-- Only an exactly empty line separates entries. A line that holds only spaces does not, so two entries separated by such a line merge into one (the last line wins as command).
+- Step 4 removes `#` anywhere in the comment, not only at line start. The rewrite removes only leading `#` ([decision 0005](../decisions/0005-sheet-parser-behaviour.md)).
+- Only an exactly empty line separates entries. A line that holds only spaces does not, so two entries separated by such a line merge into one (the last line wins as command). The rewrite treats such a line as blank (decision 0005).
 - Encoding is the Python default for `open()`. The Go version should read UTF-8.
 
 [^legacy-code]: alfred-cheat 1.2.2 (archived upstream, commit 0ebb92c)

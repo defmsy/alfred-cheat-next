@@ -6,7 +6,7 @@ Guidance for AI coding agents and contributors working on alfred-cheat-next. `CL
 
 A Go rewrite of the archived Python Alfred workflow [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat). It searches the user's own plain-text cheat sheets from Alfred. See [`README.md`](README.md) for the user-facing summary.
 
-**Current state: skeleton.** The workflow builds and runs, and `cheat` returns one placeholder item. No sheet parsing or search yet. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `workflow/info.plist`, `Makefile`. See `docs/design/workflow-skeleton.md`.
+**Current state:** the workflow builds and runs, and `cheat` returns one placeholder item. The sheet parser exists but is not wired in: no file discovery, query dispatch or search yet. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `internal/sheet` (parses one sheet's text), `workflow/info.plist`, `Makefile`. See `docs/design/workflow-skeleton.md` and `docs/design/sheet-parser.md`.
 
 ## Read the docs first
 
@@ -22,8 +22,16 @@ The legacy source is not in this repo. A local clone is at `~/Projects/open-sour
 ## Conventions
 
 - **Language:** Go (`go.mod` pins 1.27.5, which is installed locally; raise the pin when govulncheck reports a standard-library fix). Standard library first; add a dependency only when it earns its place, and record it in a decision record.
+- **Clean code:** the owner asked for clean code principles on this project. In practice:
+  - Names say what a thing is or does (`splitBlocks`, `stripCommentMarker`); no abbreviations, no `util` or `helper` packages.
+  - Functions are short, do one thing and stay at one level of abstraction. Extract a function instead of writing a comment that explains a block.
+  - Comments explain why or state a contract (what is returned, what is ignored). Every exported identifier has a doc comment. No commented-out code.
+  - Packages are small and narrow: `internal/<noun>` with a few exported names. Pure logic (parse, match) is separate from I/O (files, stdout), so it tests without a disk.
+  - Handle or return every error; no panics for bad input. Prefer returning values over mutating shared state.
+  - No speculative code: no unused parameters, interfaces with one implementation, options or layers that nothing needs yet (YAGNI). Duplicate once, abstract on the third use.
+  - Tests are table-driven, named for the behaviour they pin, and the first documentation of the rules. Add a fuzz test for every parser of untrusted text.
 - **Increments:** small, one reviewable step at a time. Show a design for approval before building anything non-trivial. Settle small choices yourself and state them in one line.
-- **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) and `make lint` before reporting a step done, `make vuln` when dependencies change, `make package` when the workflow or plist changes, and `make actionlint` after editing a GitHub workflow.
+- **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) and `make lint` before reporting a step done, `make vuln` when dependencies change, `make fuzz` after touching a parser, `make package` when the workflow or plist changes, and `make actionlint` after editing a GitHub workflow.
 - **CI and security:** see `docs/design/quality-and-security.md`. Pin every GitHub Action by commit SHA, keep top-level workflow `permissions` at `contents: read`, and keep tool versions in the `Makefile` and `ci.yml` identical.
 - **Commits:** one concern per commit. Do not push, tag or open PRs unless asked.
 - **No secrets** in the repo. Sheet content is user data: never log it beyond what a test needs.
@@ -37,11 +45,11 @@ The docs are part of the deliverable, not an afterthought.
 - Update the `index.md` of the directory when you add or remove a concept.
 - Concept files need frontmatter with at least `type`. Agent-written content records `generated: { by: "<producer>/<version>", at: "<RFC 3339 instant>" }`. Never write a `verified` entry with a `human:` actor: only the owner confirms content.
 - Validate before finishing a docs change. The checker is OKF's `skills/okf-generate/scripts/validate.py`:
-  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 16 files, 0 errors, 0 warnings.
+  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 18 files, 0 errors, 0 warnings.
 
 ## Next steps
 
-1. Sheet parser (port the rules in `docs/legacy/sheet-format.md`, with table-driven tests built from the legacy README example).
+1. Sheet discovery: walk the configured directory, name sheets by file name, read them with `internal/sheet` (decide the duplicate-name and hidden-file rules, see `docs/legacy/known-quirks.md`).
 2. Query dispatcher for the grammar in `docs/legacy/query-grammar.md`, with its own matcher.
 3. Configuration of the sheet directory, then paste and open-in-editor actions.
 
