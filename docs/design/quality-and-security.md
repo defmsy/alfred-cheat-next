@@ -37,6 +37,7 @@ sources:
 
 - Dependabot alerts and security updates, secret scanning, push protection and private vulnerability reporting are enabled.
 - A ruleset on `main` blocks deletion and force pushes. It does not require pull requests or status checks, because the project is solo and pushes to `main` directly. Add required checks when the owner starts using pull requests.
+- `.github/CODEOWNERS` assigns every path to `@defmsy`. It only takes effect once a ruleset requires code owner review, which is not the case yet.
 
 # Not set up
 
