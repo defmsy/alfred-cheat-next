@@ -1,5 +1,11 @@
 # alfred-cheat-next
 
+[![CI](https://github.com/defmsy/alfred-cheat-next/actions/workflows/ci.yml/badge.svg)](https://github.com/defmsy/alfred-cheat-next/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/defmsy/alfred-cheat-next/actions/workflows/codeql.yml/badge.svg)](https://github.com/defmsy/alfred-cheat-next/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/defmsy/alfred-cheat-next/badge)](https://scorecard.dev/viewer/?uri=github.com/defmsy/alfred-cheat-next)
+[![License: MIT](https://img.shields.io/github/license/defmsy/alfred-cheat-next)](LICENSE)
+[![Go version](https://img.shields.io/github/go-mod/go-version/defmsy/alfred-cheat-next)](go.mod)
+
 A Go rewrite of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat), the Alfred workflow that makes your own plain-text cheat sheets searchable from Alfred.
 
 The original is archived and unmaintained (its author moved to Linux). This project keeps its idea and its sheet format, and rebuilds the engine in Go.
