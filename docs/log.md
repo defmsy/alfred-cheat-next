@@ -1,0 +1,14 @@
+# Docs Update Log
+
+## 2026-12-12
+* **Update**: Added CI, CodeQL, OpenSSF Scorecard, license and Go version badges to the README.
+* **Update**: Added `.github/CODEOWNERS` (owner of everything) to [quality and security tooling](design/quality-and-security.md).
+* **Update**: Recorded the first GitHub workflow results and the Scorecard score (6.6) in [quality and security tooling](design/quality-and-security.md).
+* **Update**: Pinned `go.mod` to Go 1.27.5 after the first CI govulncheck run found GO-2026-7038 in `encoding/json` 1.27.4 ([decision 0003](decisions/0003-workflow-wiring-and-packaging.md)).
+* **Creation**: Documented [quality and security tooling](design/quality-and-security.md) and recorded [decision 0004](decisions/0004-quality-and-security-tooling.md).
+* **Update**: Recorded that the skeleton imports and runs in Alfred 6.
+* **Creation**: Documented the [workflow skeleton](design/workflow-skeleton.md) and recorded [workflow wiring and packaging](decisions/0003-workflow-wiring-and-packaging.md).
+* **Creation**: Recorded [MIT license](decisions/0002-mit-license.md) and added `LICENSE`. The docs bundle license is MIT too.
+* **Initialization**: Created the OKF v0.3 bundle layout for alfred-cheat-next.
+* **Creation**: Documented the legacy workflow ([overview](legacy/overview.md), [sheet format](legacy/sheet-format.md), [query grammar](legacy/query-grammar.md), [architecture](legacy/architecture.md), [known quirks](legacy/known-quirks.md)) from the alfred-cheat source and its graphify graph.
+* **Creation**: Recorded the first decision, [rewrite in Go](decisions/0001-rewrite-in-go.md).
