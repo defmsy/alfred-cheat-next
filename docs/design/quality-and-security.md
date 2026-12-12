@@ -46,6 +46,10 @@ sources:
 
 # Verified
 
-Before the first push: `golangci-lint` 0 issues, `govulncheck` no vulnerabilities, `actionlint` clean, YAML parses. Not yet verified: the workflows running on GitHub. The first run result belongs in [log](../log.md).
+Before the first push: `golangci-lint` 0 issues, `govulncheck` no vulnerabilities, `actionlint` clean, YAML parses.
+
+On GitHub (2026-12-12): CI, CodeQL, Dependency Graph and Scorecard succeed. The first CI run failed in govulncheck because `go 1.27` let the runner use Go 1.27.4, which has GO-2026-7038 in `encoding/json`. `go.mod` now pins 1.27.5, which fixed it. CI coverage is 75.0% of statements.
+
+First Scorecard result: 6.6 out of 10. Full marks on Security-Policy, SAST, Token-Permissions, Pinned-Dependencies, Vulnerabilities, Dependency-Update-Tool, License and Dangerous-Workflow. Zero on Code-Review, Contributors, Maintained (the repository is new), CII-Best-Practices and Fuzzing. Branch-Protection is 3 because the ruleset requires neither pull requests nor checks. The Scorecard SARIF opens 5 alerts in the Security tab for the low checks. These are expected, not defects.
 
 [^bp-criteria]: OpenSSF Best Practices criteria

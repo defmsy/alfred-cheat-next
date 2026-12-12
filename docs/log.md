@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Update**: Recorded the first GitHub workflow results and the Scorecard score (6.6) in [quality and security tooling](design/quality-and-security.md).
 * **Update**: Pinned `go.mod` to Go 1.27.5 after the first CI govulncheck run found GO-2026-7038 in `encoding/json` 1.27.4 ([decision 0003](decisions/0003-workflow-wiring-and-packaging.md)).
 * **Creation**: Documented [quality and security tooling](design/quality-and-security.md) and recorded [decision 0004](decisions/0004-quality-and-security-tooling.md).
 * **Update**: Recorded that the skeleton imports and runs in Alfred 6.
