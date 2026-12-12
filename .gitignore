@@ -1,0 +1,35 @@
+# Go
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+*.prof
+coverage.*
+/vendor/
+go.work
+go.work.sum
+
+# Alfred workflow build output
+*.alfredworkflow
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Tooling output (graphify, scratch)
+graphify-out/
+tmp/

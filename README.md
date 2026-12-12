@@ -1,0 +1,31 @@
+# alfred-cheat-next
+
+A Go rewrite of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat), the Alfred workflow that makes your own plain-text cheat sheets searchable from Alfred.
+
+The original is archived and unmaintained (its author moved to Linux). This project keeps its idea and its sheet format, and rebuilds the engine in Go.
+
+> **Status: pre-code.** Only the project scaffold and the design docs exist. There is nothing to install yet.
+
+## What it will do
+
+Same behaviour as the original, as a single Go binary with no Python runtime:
+
+- Point it at a directory of cheat sheets (plain text files named after the command, e.g. `tar`, `nmap`).
+- Type `cheat` in Alfred to list sheets, `cheat <sheet>` to list its entries, `cheat <sheet> <keyword>` to search one sheet, `cheat -s <keyword>` to search all of them.
+- Press Enter to paste an entry, or use the modifier to open the sheet in your editor.
+
+The original sheet format (a comment block, then the command, entries separated by a blank line) stays valid, so existing sheets keep working.
+
+## Documentation
+
+Internal docs live in [`docs/`](docs/index.md) as an [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF v0.3) bundle: Markdown files with YAML frontmatter. Start at [`docs/index.md`](docs/index.md). It holds the analysis of the legacy workflow and the decision records for the rewrite.
+
+## Working on it
+
+Agents and contributors: read [`AGENTS.md`](AGENTS.md) first (`CLAUDE.md` is a symlink to it).
+
+## Credits and license
+
+Inspired by the behaviour of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat) by Wayne Yao (MIT). The legacy code is not copied into this repository.
+
+Licensed under the [MIT License](LICENSE), copyright (c) 2026 Jean-Luc Mounsamy.

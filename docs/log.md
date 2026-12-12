@@ -1,0 +1,7 @@
+# Docs Update Log
+
+## 2026-12-12
+* **Creation**: Recorded [MIT license](decisions/0002-mit-license.md) and added `LICENSE`. The docs bundle license is MIT too.
+* **Initialization**: Created the OKF v0.3 bundle layout for alfred-cheat-next.
+* **Creation**: Documented the legacy workflow ([overview](legacy/overview.md), [sheet format](legacy/sheet-format.md), [query grammar](legacy/query-grammar.md), [architecture](legacy/architecture.md), [known quirks](legacy/known-quirks.md)) from the alfred-cheat source and its graphify graph.
+* **Creation**: Recorded the first decision, [rewrite in Go](decisions/0001-rewrite-in-go.md).
