@@ -60,6 +60,10 @@ An exact sheet name (case-sensitive) is tried first and shows the entries. Two w
 
 Accent folding uses `golang.org/x/text/unicode/norm`, the Go team's text module. It is the only dependency. See [decision 0009](../decisions/0009-matcher-behaviour.md).
 
+# Verified in Alfred
+
+The owner checked these in Alfred 6 on 2026-12-12, against a sheet named `test`: a keyword search inside a sheet, a global search with the sheet name in the subtitle, fuzzy matching of a sheet name, and the "Not found" result.
+
 # Tests
 
 Table-driven cases per rule and per ranking tie-break, accents in composed and decomposed form, non-Latin text, typed items, and the integration cases in `internal/results` and `cmd/cheat`. `FuzzScore` checks that scoring never panics and that a text matches itself. `make fuzz` runs it for 30 seconds: 0.8 million inputs on 2026-12-12 without a failure.
