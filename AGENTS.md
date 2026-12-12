@@ -6,7 +6,7 @@ Guidance for AI coding agents and contributors working on alfred-cheat-next. `CL
 
 A Go rewrite of the archived Python Alfred workflow [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat). It searches the user's own plain-text cheat sheets from Alfred. See [`README.md`](README.md) for the user-facing summary.
 
-**Current state: pre-code.** No `go.mod` and no source yet. The next step is the first Go increment (see "Next steps").
+**Current state: skeleton.** The workflow builds and runs, and `cheat` returns one placeholder item. No sheet parsing or search yet. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `workflow/info.plist`, `Makefile`. See `docs/design/workflow-skeleton.md`.
 
 ## Read the docs first
 
@@ -23,7 +23,7 @@ The legacy source is not in this repo. A local clone is at `~/Projects/open-sour
 
 - **Language:** Go (Go 1.27 is installed locally). Standard library first; add a dependency only when it earns its place, and record it in a decision record.
 - **Increments:** small, one reviewable step at a time. Show a design for approval before building anything non-trivial. Settle small choices yourself and state them in one line.
-- **Tests:** write tests with the code. Run `go vet ./...` and `go test ./...` before reporting a step done once a `go.mod` exists.
+- **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) before reporting a step done, and `make package` when the workflow or plist changes.
 - **Commits:** one concern per commit. Do not push, tag or open PRs unless asked.
 - **No secrets** in the repo. Sheet content is user data: never log it beyond what a test needs.
 
@@ -36,12 +36,12 @@ The docs are part of the deliverable, not an afterthought.
 - Update the `index.md` of the directory when you add or remove a concept.
 - Concept files need frontmatter with at least `type`. Agent-written content records `generated: { by: "<producer>/<version>", at: "<RFC 3339 instant>" }`. Never write a `verified` entry with a `human:` actor: only the owner confirms content.
 - Validate before finishing a docs change. The checker is OKF's `skills/okf-generate/scripts/validate.py`:
-  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 11 files, 0 errors, 0 warnings.
+  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 14 files, 0 errors, 0 warnings.
 
 ## Next steps
 
-1. Initialize the Go module and a minimal `cheat` binary that parses a sheet (port the parsing rules in `docs/legacy/sheet-format.md`, with table-driven tests built from the legacy README example).
-2. Query dispatcher for the grammar in `docs/legacy/query-grammar.md`.
-3. Alfred Script Filter JSON output, then workflow packaging.
+1. Sheet parser (port the rules in `docs/legacy/sheet-format.md`, with table-driven tests built from the legacy README example).
+2. Query dispatcher for the grammar in `docs/legacy/query-grammar.md`, with its own matcher.
+3. Configuration of the sheet directory, then paste and open-in-editor actions.
 
 Order and scope are the owner's call: ask before starting step 2 or later.

@@ -9,6 +9,10 @@ license: MIT
 
 * [Legacy workflow](legacy/) - What the archived Python alfred-cheat does, extracted from its code and code graph.
 
+# Design
+
+* [Design](design/) - How the Go workflow is laid out, wired to Alfred and packaged.
+
 # Decisions
 
 * [Decision records](decisions/) - Choices made for the rewrite, one record each.

@@ -1,0 +1,37 @@
+package alfred
+
+import (
+	"bytes"
+	"testing"
+)
+
+func TestEncode(t *testing.T) {
+	tests := []struct {
+		name string
+		in   Response
+		want string
+	}{
+		{"nil items become an empty array", Response{}, `{"items":[]}`},
+		{
+			"title only",
+			Response{Items: []Item{{Title: "hello"}}},
+			`{"items":[{"title":"hello"}]}`,
+		},
+		{
+			"all fields",
+			Response{Items: []Item{{Title: "t", Subtitle: "s", Arg: "a", Autocomplete: "c"}}},
+			`{"items":[{"title":"t","subtitle":"s","arg":"a","autocomplete":"c"}]}`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var buf bytes.Buffer
+			if err := Encode(&buf, tt.in); err != nil {
+				t.Fatal(err)
+			}
+			if got := buf.String(); got != tt.want+"\n" {
+				t.Errorf("got %q, want %q", got, tt.want+"\n")
+			}
+		})
+	}
+}

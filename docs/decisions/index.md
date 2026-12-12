@@ -2,3 +2,4 @@
 
 * [0001 Rewrite in Go](0001-rewrite-in-go.md) - Rebuild the workflow as a Go binary.
 * [0002 MIT license](0002-mit-license.md) - License of the repository and of the docs bundle.
+* [0003 Workflow wiring and packaging](0003-workflow-wiring-and-packaging.md) - Bundle id, keyword, argv and universal binary.

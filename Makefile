@@ -1,0 +1,36 @@
+# Build, test and package the Alfred workflow. macOS only (needs lipo and zip).
+
+BIN      := cheat
+DIST     := dist
+STAGE    := $(DIST)/workflow
+WORKFLOW := $(DIST)/alfred-cheat-next.alfredworkflow
+
+.PHONY: all test vet build package clean
+
+all: vet test build
+
+vet:
+	go vet ./...
+
+test:
+	go test -race ./...
+
+# Native binary for local runs: bin/cheat "tar"
+build:
+	go build -o bin/$(BIN) ./cmd/cheat
+
+# Universal (arm64 + amd64) binary, plist and zip: the .alfredworkflow file.
+package:
+	rm -rf $(STAGE) $(WORKFLOW)
+	mkdir -p $(STAGE)
+	CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -o $(DIST)/$(BIN)-arm64 ./cmd/cheat
+	CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -o $(DIST)/$(BIN)-amd64 ./cmd/cheat
+	lipo -create -output $(STAGE)/$(BIN) $(DIST)/$(BIN)-arm64 $(DIST)/$(BIN)-amd64
+	rm $(DIST)/$(BIN)-arm64 $(DIST)/$(BIN)-amd64
+	cp workflow/info.plist $(STAGE)/info.plist
+	plutil -lint $(STAGE)/info.plist
+	cd $(STAGE) && zip -qr ../alfred-cheat-next.alfredworkflow .
+	@echo "built $(WORKFLOW)"
+
+clean:
+	rm -rf bin $(DIST)

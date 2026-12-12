@@ -4,7 +4,7 @@ A Go rewrite of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat), the A
 
 The original is archived and unmaintained (its author moved to Linux). This project keeps its idea and its sheet format, and rebuilds the engine in Go.
 
-> **Status: pre-code.** Only the project scaffold and the design docs exist. There is nothing to install yet.
+> **Status: skeleton.** The Alfred workflow builds and runs, but `cheat` only shows a placeholder item. Sheet search is not implemented yet.
 
 ## What it will do
 
@@ -15,6 +15,17 @@ Same behaviour as the original, as a single Go binary with no Python runtime:
 - Press Enter to paste an entry, or use the modifier to open the sheet in your editor.
 
 The original sheet format (a comment block, then the command, entries separated by a blank line) stays valid, so existing sheets keep working.
+
+## Build
+
+Needs Go 1.27 and macOS.
+
+```sh
+make all       # go vet, go test -race, native build in bin/
+make package   # dist/alfred-cheat-next.alfredworkflow (universal binary)
+```
+
+Double-click the `.alfredworkflow` file to import it into Alfred, then type `cheat`. Disable the legacy alfred-cheat workflow first: both use the keyword `cheat`.
 
 ## Documentation
 
