@@ -16,7 +16,7 @@ sources:
 The owner chose on 2026-12-12 to build query handling in two increments:
 
 1. **A (done):** listing sheets and their entries by exact name, a case-insensitive prefix filter on sheet names, and the paste action (Copy to Clipboard with auto-paste and the "pasted" notification).
-2. **B (next):** the fuzzy matcher, name filtering while typing, keyword search in one sheet and in all sheets.
+2. **B (done, [decision 0009](0009-matcher-behaviour.md)):** the fuzzy matcher, name filtering while typing, keyword search in one sheet and in all sheets.
 
 Details are in [query handling](../design/query-handling.md).[^design]
 
@@ -28,6 +28,6 @@ The legacy filter is a third-party fuzzy scorer. Its exact scores are not worth 
 
 - After A the workflow is usable end to end for browsing: pick a sheet, pick an entry, paste it.
 - Searching does not work until B. Two queries show an inert "not implemented" notice.
-- The prefix filter (`results.sheetsStartingWith`) is temporary code and is removed in B.
+- The prefix filter was temporary code and was removed in B.
 
 [^design]: Query handling

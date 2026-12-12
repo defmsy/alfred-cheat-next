@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Creation**: Documented the [matcher](design/matcher.md) and recorded [decision 0009](decisions/0009-matcher-behaviour.md); keyword search and fuzzy sheet-name matching now work.
 * **Update**: Recorded the owner's Alfred 6 check of listing and paste in [query handling](design/query-handling.md).
 * **Creation**: Documented [query handling](design/query-handling.md) and recorded [decision 0008](decisions/0008-query-handling-increment-a.md); added the paste action to the workflow.
 * **Update**: Recorded the verified folder-only file picker (`filtermode` 1) in [configuration](design/configuration.md).

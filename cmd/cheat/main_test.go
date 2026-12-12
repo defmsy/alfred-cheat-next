@@ -99,6 +99,10 @@ func TestRunAnswersQueries(t *testing.T) {
 		{"sheet name start lists matching sheets", []string{"ta"}, []string{"tar"}},
 		{"query split over arguments", []string{"-s"}, []string{"Globally searching for ...?"}},
 		{"unknown sheet", []string{"zzz"}, []string{"Cheat sheet not found."}},
+		{"search in a sheet", []string{"tar", "extract"}, []string{"tar xzf a.tgz"}},
+		{"search words in separate arguments", []string{"tar", "list", "a.tgz"}, []string{"tar tf a.tgz"}},
+		{"search in every sheet", []string{"-s", "scan"}, []string{"nmap -sV host"}},
+		{"search without match", []string{"tar", "zzz"}, []string{"Not found"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

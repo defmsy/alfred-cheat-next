@@ -1,5 +1,6 @@
 # Design
 
+* [Matcher](matcher.md) - How sheet names and entries are ranked against what the user types.
 * [Query handling](query-handling.md) - How typed text becomes Alfred items, and what works before the matcher.
 * [Configuration](configuration.md) - How the sheet directory is set in Alfred and read by the binary.
 * [Sheet discovery](sheet-discovery.md) - How internal/library finds sheet files and combines same-name ones.

@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: Query handling
-description: How the text typed after the cheat keyword becomes Alfred items, and what works before the fuzzy matcher exists.
+description: How the text typed after the cheat keyword becomes Alfred items.
 tags: [design, query, alfred]
 status: draft
 generated: { by: "hermes-agent/claude-sonnet-5-5", at: "2026-12-12T21:00:00Z" }
@@ -24,15 +24,18 @@ sources:
 | `internal/results` | Turns a `Query` and the sorted `[]library.Sheet` into `alfred.Response`. | none |
 | `cmd/cheat` | Wires configuration, discovery, query and results to stdout. | yes |
 
-# What works now (increment A)
+# What works
+
+Since increment B, searching works through the [matcher](matcher.md). The table below lists the original increment A behaviours; the rows for a non-exact word and for keyword searches changed.
 
 | Query | Result |
 | :-- | :-- |
 | empty | Every sheet: name as title, entry count as subtitle, Tab completes the name. No sheets: notice "No cheat sheets found". |
 | `tar`, an exact sheet name (case-sensitive) | Its entries: command as title, comment as subtitle. Enter pastes the command. Cmd+C copies it, Cmd+L shows command and comment in Large Type. No entries: notice "Empty cheat sheet". |
-| `ta`, not a sheet name | Sheets whose name starts with it, ignoring case. None: notice "Cheat sheet not found." |
+| `ta`, not a sheet name | Sheets whose name matches it, best first (prefix, words, scattered letters). None: notice "Cheat sheet not found." |
 | `-s` or `--search` alone | Hint "Globally searching for ...?" |
-| `tar xz`, `-s xz` | One notice, "Search is not implemented yet". |
+| `tar xz` | Entries of `tar` that match `xz`, best first. None: notice "Not found". Unknown sheet: "Cheat sheet not found." |
+| `-s xz` | Entries of every sheet that match `xz`, best first, with the sheet name in the subtitle. |
 
 A notice has no `arg`, so Alfred cannot action it.[^alfred-json] An exact name wins over a longer one: with sheets `tar` and `tarball`, `tar` shows the entries of `tar` and `tarball` is reached by Tab completion, as in the legacy workflow.
 
@@ -44,13 +47,8 @@ Verified by the owner in Alfred 6 on 2026-12-12: `cheat` lists the sheets, `chea
 
 # Differences from the legacy workflow
 
-- Sheet names are matched by prefix, not fuzzily. Increment B replaces this with the matcher.
+- The matcher differs from the legacy filter, see [matcher](matcher.md).
 - No "open in editor" modifier yet, and no icons on notices.
-- The legacy "Not found" results of a keyword search do not exist yet.
-
-# Deferred to increment B
-
-The fuzzy matcher, filtering sheet names while typing, keyword search inside one sheet and across all sheets, and the "Not found" notice.
 
 [^grammar]: Legacy query grammar
 [^alfred-json]: Alfred Script Filter JSON format

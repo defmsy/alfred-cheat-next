@@ -23,6 +23,7 @@ test:
 # Run every fuzz target for 30 seconds each. Seeds also run in `make test`.
 fuzz:
 	go test ./internal/sheet -run '^$$' -fuzz '^FuzzParse$$' -fuzztime 30s
+	go test ./internal/match -run '^$$' -fuzz '^FuzzScore$$' -fuzztime 30s
 
 lint:
 	go run $(GOLANGCI_LINT) run ./...

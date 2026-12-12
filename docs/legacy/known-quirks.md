@@ -12,7 +12,7 @@ sources:
     author: "human:wayneyaoo"
 ---
 
-Each item says what the legacy does. The decision (fix or keep) is open until a decision record says otherwise. Quirks 3 and 11 are fixed in the rewrite ([decision 0005](../decisions/0005-sheet-parser-behaviour.md)), and so are 2 and 8 ([decision 0006](../decisions/0006-sheet-discovery-behaviour.md)).
+Each item says what the legacy does. The decision (fix or keep) is open until a decision record says otherwise. Quirks 3 and 11 are fixed in the rewrite ([decision 0005](../decisions/0005-sheet-parser-behaviour.md)), and so are 2 and 8 ([decision 0006](../decisions/0006-sheet-discovery-behaviour.md)) and 12 ([decision 0009](../decisions/0009-matcher-behaviour.md)).
 
 | # | Quirk | Where |
 | :-- | :-- | :-- |
@@ -27,3 +27,4 @@ Each item says what the legacy does. The decision (fix or keep) is open until a 
 | 9 | `Config.validate()` mutates the stored path (expands `~`) as a side effect of validating. | `lib/config.py` |
 | 10 | The workflow's `info.plist` version (`1.2.1`) lags the `version` file (`1.2.2`). | repo root |
 | 11 | **Fixed (0005).** A whitespace-only line does not separate entries (only `\n\n` does), so entries merge silently. See [sheet format](sheet-format.md). | `lib/parser.py` |
+| 12 | **Fixed (0009).** Entries below a score of 50 are hidden, and the substring score falls with the length of the text, so a short word may not find a long entry. | `lib/parser.py`, `Parser.filter` |

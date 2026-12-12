@@ -1,33 +1,29 @@
 // Package results turns a query and the discovered sheets into the items
 // Alfred shows. It does no I/O.
-//
-// Matching sheet names is still a plain prefix test and searching inside
-// sheets is not implemented yet.
 package results
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/defmsy/alfred-cheat-next/internal/alfred"
 	"github.com/defmsy/alfred-cheat-next/internal/library"
+	"github.com/defmsy/alfred-cheat-next/internal/match"
 	"github.com/defmsy/alfred-cheat-next/internal/query"
+	"github.com/defmsy/alfred-cheat-next/internal/sheet"
 )
 
 // Build answers q from sheets, which must be sorted by name.
 func Build(q query.Query, sheets []library.Sheet) alfred.Response {
 	switch q.Kind {
-	case query.ListSheets:
-		return listSheets(sheets)
 	case query.FindSheet:
 		return findSheet(q.Sheet, sheets)
+	case query.SearchSheet:
+		return searchSheet(q.Sheet, q.Keyword, sheets)
 	case query.SearchAll:
-		if q.Keyword == "" {
-			return notice("Globally searching for ...?", "In global mode")
-		}
+		return searchAll(q.Keyword, sheets)
+	default:
+		return listSheets(sheets)
 	}
-	// Remaining: a keyword to search for, in one sheet or in all of them.
-	return notice("Search is not implemented yet", "Only listing sheets and their entries works for now.")
 }
 
 func listSheets(sheets []library.Sheet) alfred.Response {
@@ -38,49 +34,101 @@ func listSheets(sheets []library.Sheet) alfred.Response {
 }
 
 // findSheet shows the entries of the sheet called name. If there is no such
-// sheet it shows the sheets whose names start with name.
+// sheet it shows the sheets whose names match name.
 func findSheet(name string, sheets []library.Sheet) alfred.Response {
-	if sheet, found := sheetNamed(name, sheets); found {
-		return entryItems(sheet)
+	if found, ok := sheetNamed(name, sheets); ok {
+		return entryItems(found)
 	}
-	matching := sheetsStartingWith(name, sheets)
+	matching := match.Rank(match.NewQuery(name), sheets, sheetName, true)
 	if len(matching) == 0 {
 		return notice("Cheat sheet not found.", "")
 	}
 	return sheetItems(matching)
 }
 
+// searchSheet shows the entries of the sheet called name that match keyword.
+func searchSheet(name, keyword string, sheets []library.Sheet) alfred.Response {
+	found, ok := sheetNamed(name, sheets)
+	if !ok {
+		return notice("Cheat sheet not found.", "")
+	}
+	entries := make([]sheetEntry, 0, len(found.Entries))
+	for _, entry := range found.Entries {
+		entries = append(entries, sheetEntry{sheet: found.Name, Entry: entry})
+	}
+	return searchResults(keyword, entries, false)
+}
+
+// searchAll shows the entries of every sheet that match keyword, each with
+// the name of its sheet.
+func searchAll(keyword string, sheets []library.Sheet) alfred.Response {
+	if keyword == "" {
+		return notice("Globally searching for ...?", "In global mode")
+	}
+	var entries []sheetEntry
+	for _, s := range sheets {
+		for _, entry := range s.Entries {
+			entries = append(entries, sheetEntry{sheet: s.Name, Entry: entry})
+		}
+	}
+	return searchResults(keyword, entries, true)
+}
+
+// sheetEntry is an entry together with the name of the sheet it comes from.
+type sheetEntry struct {
+	sheet string
+	sheet.Entry
+}
+
+func searchResults(keyword string, entries []sheetEntry, showSheet bool) alfred.Response {
+	ranked := match.Rank(match.NewQuery(keyword), entries, entryText, false)
+	if len(ranked) == 0 {
+		return notice("Not found", "No match found for search "+keyword)
+	}
+	items := make([]alfred.Item, 0, len(ranked))
+	for _, entry := range ranked {
+		item := entryItem(entry.Entry)
+		if showSheet {
+			item.Subtitle = withSheetName(entry.sheet, entry.Comment)
+		}
+		items = append(items, item)
+	}
+	return alfred.Response{Items: items}
+}
+
+// entryText is the text a keyword is matched against.
+func entryText(entry sheetEntry) string {
+	return entry.Comment + " " + entry.Command
+}
+
+// withSheetName prefixes a comment with its sheet: "tar: extract".
+func withSheetName(sheetName, comment string) string {
+	if comment == "" {
+		return sheetName
+	}
+	return sheetName + ": " + comment
+}
+
+func sheetName(s library.Sheet) string {
+	return s.Name
+}
+
 func sheetNamed(name string, sheets []library.Sheet) (library.Sheet, bool) {
-	for _, sheet := range sheets {
-		if sheet.Name == name {
-			return sheet, true
+	for _, s := range sheets {
+		if s.Name == name {
+			return s, true
 		}
 	}
 	return library.Sheet{}, false
 }
 
-// sheetsStartingWith keeps the sheets whose name starts with prefix, ignoring case.
-func sheetsStartingWith(prefix string, sheets []library.Sheet) []library.Sheet {
-	var matching []library.Sheet
-	for _, sheet := range sheets {
-		if hasPrefixFold(sheet.Name, prefix) {
-			matching = append(matching, sheet)
-		}
-	}
-	return matching
-}
-
-func hasPrefixFold(s, prefix string) bool {
-	return strings.HasPrefix(strings.ToLower(s), strings.ToLower(prefix))
-}
-
 func sheetItems(sheets []library.Sheet) alfred.Response {
 	items := make([]alfred.Item, 0, len(sheets))
-	for _, sheet := range sheets {
+	for _, s := range sheets {
 		items = append(items, alfred.Item{
-			Title:        sheet.Name,
-			Subtitle:     entryCount(len(sheet.Entries)),
-			Autocomplete: sheet.Name,
+			Title:        s.Name,
+			Subtitle:     entryCount(len(s.Entries)),
+			Autocomplete: s.Name,
 		})
 	}
 	return alfred.Response{Items: items}
@@ -93,23 +141,28 @@ func entryCount(n int) string {
 	return fmt.Sprintf("%d entries", n)
 }
 
-func entryItems(sheet library.Sheet) alfred.Response {
-	if len(sheet.Entries) == 0 {
-		return notice("Empty cheat sheet", sheet.Name)
+func entryItems(s library.Sheet) alfred.Response {
+	if len(s.Entries) == 0 {
+		return notice("Empty cheat sheet", s.Name)
 	}
-	items := make([]alfred.Item, 0, len(sheet.Entries))
-	for _, entry := range sheet.Entries {
-		items = append(items, alfred.Item{
-			Title:    entry.Command,
-			Subtitle: entry.Comment,
-			Arg:      entry.Command,
-			Text: &alfred.Text{
-				Copy:      entry.Command,
-				LargeType: largeType(entry.Command, entry.Comment),
-			},
-		})
+	items := make([]alfred.Item, 0, len(s.Entries))
+	for _, entry := range s.Entries {
+		items = append(items, entryItem(entry))
 	}
 	return alfred.Response{Items: items}
+}
+
+// entryItem is an actionable item: Enter pastes the command.
+func entryItem(entry sheet.Entry) alfred.Item {
+	return alfred.Item{
+		Title:    entry.Command,
+		Subtitle: entry.Comment,
+		Arg:      entry.Command,
+		Text: &alfred.Text{
+			Copy:      entry.Command,
+			LargeType: largeType(entry.Command, entry.Comment),
+		},
+	}
 }
 
 // largeType shows the command and, below it, its comment when there is one.

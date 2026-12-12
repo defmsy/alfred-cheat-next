@@ -10,7 +10,7 @@ A Go rewrite of [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat), the A
 
 The original is archived and unmaintained (its author moved to Linux). This project keeps its idea and its sheet format, and rebuilds the engine in Go.
 
-> **Status: browsing works, search does not.** `cheat` lists your sheets, lists the entries of a sheet and pastes the one you pick. Fuzzy search (`cheat <sheet> <keyword>`, `cheat -s <keyword>`) is not implemented yet.
+> **Status: usable, not released.** `cheat` lists your sheets, lists and searches the entries of a sheet, searches all sheets and pastes the entry you pick. There is no release yet and the open-in-editor modifier is missing.
 
 ## What it will do
 
