@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Creation**: Documented [sheet discovery](design/sheet-discovery.md) and recorded [decision 0006](decisions/0006-sheet-discovery-behaviour.md); marked quirks 2 and 8 as fixed.
 * **Creation**: Documented the [sheet parser](design/sheet-parser.md) and recorded [decision 0005](decisions/0005-sheet-parser-behaviour.md); marked quirks 3 and 11 as fixed.
 * **Update**: Added CI, CodeQL, OpenSSF Scorecard, license and Go version badges to the README.
 * **Update**: Added `.github/CODEOWNERS` (owner of everything) to [quality and security tooling](design/quality-and-security.md).

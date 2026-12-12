@@ -6,7 +6,7 @@ Guidance for AI coding agents and contributors working on alfred-cheat-next. `CL
 
 A Go rewrite of the archived Python Alfred workflow [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat). It searches the user's own plain-text cheat sheets from Alfred. See [`README.md`](README.md) for the user-facing summary.
 
-**Current state:** the workflow builds and runs, and `cheat` returns one placeholder item. The sheet parser exists but is not wired in: no file discovery, query dispatch or search yet. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `internal/sheet` (parses one sheet's text), `workflow/info.plist`, `Makefile`. See `docs/design/workflow-skeleton.md` and `docs/design/sheet-parser.md`.
+**Current state:** the workflow builds and runs, and `cheat` returns one placeholder item. The sheet parser and sheet discovery exist but are not wired in: no query dispatch, search or configuration yet. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `internal/sheet` (parses one sheet's text), `internal/library` (finds and merges sheet files), `workflow/info.plist`, `Makefile`. See `docs/design/` (workflow skeleton, sheet parser, sheet discovery).
 
 ## Read the docs first
 
@@ -45,12 +45,12 @@ The docs are part of the deliverable, not an afterthought.
 - Update the `index.md` of the directory when you add or remove a concept.
 - Concept files need frontmatter with at least `type`. Agent-written content records `generated: { by: "<producer>/<version>", at: "<RFC 3339 instant>" }`. Never write a `verified` entry with a `human:` actor: only the owner confirms content.
 - Validate before finishing a docs change. The checker is OKF's `skills/okf-generate/scripts/validate.py`:
-  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 18 files, 0 errors, 0 warnings.
+  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 20 files, 0 errors, 0 warnings.
 
 ## Next steps
 
-1. Sheet discovery: walk the configured directory, name sheets by file name, read them with `internal/sheet` (decide the duplicate-name and hidden-file rules, see `docs/legacy/known-quirks.md`).
-2. Query dispatcher for the grammar in `docs/legacy/query-grammar.md`, with its own matcher.
-3. Configuration of the sheet directory, then paste and open-in-editor actions.
+1. Configuration of the sheet directory (where it is stored, the `cf` keyword).
+2. Query dispatcher for the grammar in `docs/legacy/query-grammar.md`, with its own matcher, wired to `cmd/cheat`.
+3. Paste and open-in-editor actions (needs the file on each entry, see `docs/design/sheet-discovery.md`).
 
 Order and scope are the owner's call: ask before starting step 2 or later.

@@ -102,6 +102,11 @@ func TestParse(t *testing.T) {
 			[]Entry{{"a", "echo 1"}, {"b", "echo 2"}},
 		},
 		{
+			"UTF-8 byte order mark is ignored",
+			"\uFEFF# a\necho 1",
+			[]Entry{{"a", "echo 1"}},
+		},
+		{
 			"non-ASCII text",
 			"# écrire «bonjour» 日本語\necho 'été'",
 			[]Entry{{"écrire «bonjour» 日本語", "echo 'été'"}},

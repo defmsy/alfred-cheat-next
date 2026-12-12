@@ -14,6 +14,8 @@ sources:
 
 # Discovery
 
+The rewrite's rules are in [sheet discovery](../design/sheet-discovery.md). The rest of this section describes the legacy code.
+
 The user configures one base directory (see [architecture](architecture.md)). The parser walks it with `os.walk(followlinks=True)`.[^legacy-code]
 
 - Every file is a sheet. The file name is the sheet name (the command it documents, e.g. `tar`).

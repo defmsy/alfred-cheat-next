@@ -17,6 +17,7 @@ sources:
 
 # Rules
 
+0. A leading UTF-8 byte order mark is removed.
 1. Line endings `\r\n` and `\r` become `\n`. The legacy Python code got this from text-mode file reading.
 2. A line that is empty or holds only white space is blank. Blank lines separate blocks of consecutive non-blank lines.
 3. A block of one line is not an entry and is ignored. This is documented legacy behaviour.

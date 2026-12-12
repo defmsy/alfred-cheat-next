@@ -8,6 +8,9 @@ package sheet
 
 import "strings"
 
+// byteOrderMark is the UTF-8 BOM that some Windows editors put first in a file.
+const byteOrderMark = "\uFEFF"
+
 // Entry is one command with the comment that explains it.
 type Entry struct {
 	// Comment is the explanation, on one line. It is empty when the sheet
@@ -20,6 +23,7 @@ type Entry struct {
 // Parse returns the entries of a sheet, in file order. It never fails: text
 // that does not follow the format is skipped.
 func Parse(text string) []Entry {
+	text = strings.TrimPrefix(text, byteOrderMark)
 	var entries []Entry
 	for _, block := range splitBlocks(normalizeNewlines(text)) {
 		if entry, ok := parseBlock(block); ok {
