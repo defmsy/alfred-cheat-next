@@ -13,7 +13,7 @@ sources:
 
 # Decision
 
-- Go module path `github.com/defmsy/alfred-cheat-next`, targeting Go 1.27.
+- Go module path `github.com/defmsy/alfred-cheat-next`, targeting Go 1.27.5 or later. `go.mod` pins the patch level so CI never builds with a Go release that has a known standard-library vulnerability (GO-2026-7038 hit `encoding/json` in 1.27.4).
 - Bundle id `me.mounsamy.alfred-cheat-next`, which differs from the legacy `com.wayneyao.cheat` so the two can be told apart. The Alfred keyword stays `cheat`.
 - Alfred passes the query as argv (`./cheat "$1"`), not through `{query}` substitution.
 - The workflow ships a single universal (arm64 + amd64) binary, built with `make package`. Standard library only for now.

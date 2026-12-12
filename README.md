@@ -18,7 +18,7 @@ The original sheet format (a comment block, then the command, entries separated 
 
 ## Build
 
-Needs Go 1.27 and macOS.
+Needs Go 1.27.5 or later and macOS.
 
 ```sh
 make all       # go vet, go test -race, native build in bin/

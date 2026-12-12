@@ -21,7 +21,7 @@ The legacy source is not in this repo. A local clone is at `~/Projects/open-sour
 
 ## Conventions
 
-- **Language:** Go (Go 1.27 is installed locally). Standard library first; add a dependency only when it earns its place, and record it in a decision record.
+- **Language:** Go (`go.mod` pins 1.27.5, which is installed locally; raise the pin when govulncheck reports a standard-library fix). Standard library first; add a dependency only when it earns its place, and record it in a decision record.
 - **Increments:** small, one reviewable step at a time. Show a design for approval before building anything non-trivial. Settle small choices yourself and state them in one line.
 - **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) and `make lint` before reporting a step done, `make vuln` when dependencies change, `make package` when the workflow or plist changes, and `make actionlint` after editing a GitHub workflow.
 - **CI and security:** see `docs/design/quality-and-security.md`. Pin every GitHub Action by commit SHA, keep top-level workflow `permissions` at `contents: read`, and keep tool versions in the `Makefile` and `ci.yml` identical.
