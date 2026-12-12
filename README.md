@@ -22,6 +22,7 @@ Needs Go 1.27 and macOS.
 
 ```sh
 make all       # go vet, go test -race, native build in bin/
+make lint      # golangci-lint (also: make vuln, make actionlint)
 make package   # dist/alfred-cheat-next.alfredworkflow (universal binary)
 ```
 
@@ -34,6 +35,10 @@ Internal docs live in [`docs/`](docs/index.md) as an [Open Knowledge Format](htt
 ## Working on it
 
 Agents and contributors: read [`AGENTS.md`](AGENTS.md) first (`CLAUDE.md` is a symlink to it).
+
+## Security
+
+Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
 
 ## Credits and license
 

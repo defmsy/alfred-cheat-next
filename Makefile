@@ -5,7 +5,12 @@ DIST     := dist
 STAGE    := $(DIST)/workflow
 WORKFLOW := $(DIST)/alfred-cheat-next.alfredworkflow
 
-.PHONY: all test vet build package clean
+# Versions are pinned to match CI (.github/workflows/ci.yml). Keep them in sync.
+GOLANGCI_LINT := github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+GOVULNCHECK   := golang.org/x/vuln/cmd/govulncheck@v1.11.0
+ACTIONLINT    := github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+.PHONY: all test vet lint vuln actionlint build package clean
 
 all: vet test build
 
@@ -14,6 +19,15 @@ vet:
 
 test:
 	go test -race ./...
+
+lint:
+	go run $(GOLANGCI_LINT) run ./...
+
+vuln:
+	go run $(GOVULNCHECK) ./...
+
+actionlint:
+	go run $(ACTIONLINT)
 
 # Native binary for local runs: bin/cheat "tar"
 build:

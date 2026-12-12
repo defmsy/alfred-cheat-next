@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Creation**: Documented [quality and security tooling](design/quality-and-security.md) and recorded [decision 0004](decisions/0004-quality-and-security-tooling.md).
 * **Update**: Recorded that the skeleton imports and runs in Alfred 6.
 * **Creation**: Documented the [workflow skeleton](design/workflow-skeleton.md) and recorded [workflow wiring and packaging](decisions/0003-workflow-wiring-and-packaging.md).
 * **Creation**: Recorded [MIT license](decisions/0002-mit-license.md) and added `LICENSE`. The docs bundle license is MIT too.
