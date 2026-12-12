@@ -2,6 +2,7 @@
 
 * [0001 Rewrite in Go](0001-rewrite-in-go.md) - Rebuild the workflow as a Go binary.
 * [0002 MIT license](0002-mit-license.md) - License of the repository and of the docs bundle.
+* [0012 Changelog from commit messages](0012-changelog-from-commit-messages.md) - Release notes generated from Conventional Commit subjects by a Go tool.
 * [0011 Unsigned release with provenance](0011-unsigned-release.md) - Unsigned, checksums, SBOM, attestations, draft release from a tag.
 * [0010 Open in editor with the system default app](0010-open-in-editor-with-system-default-app.md) - Cmd+Enter opens the sheet file in the macOS default app.
 * [0009 Matcher behaviour](0009-matcher-behaviour.md) - Own matcher, accents folded via x/text, no threshold, scattered letters for names.

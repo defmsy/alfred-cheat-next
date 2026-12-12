@@ -21,7 +21,8 @@ Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml` on a macOS runner (t
 4. `checksums.txt` with the SHA-256 of the package.
 5. `sbom.spdx.json`: an SPDX SBOM of the source tree (`go.mod`), made by Syft through `anchore/sbom-action`.
 6. Two Sigstore-signed attestations on the package, through `actions/attest`: SLSA build provenance, and the SBOM.[^attest]
-7. A **draft** release with generated notes and the three files. The owner publishes it.
+7. Release notes from `go run ./cmd/changelog`: the commits since the previous release tag, grouped by type, with a comparison link ([decision 0012](../decisions/0012-changelog-from-commit-messages.md)).
+8. A **draft** release with these notes and the three files. The owner publishes it.
 
 The workflow needs `contents: write`, `id-token: write` and `attestations: write`, only in this job. The tag is passed to scripts through an environment variable, never interpolated into them. The release is created with the preinstalled `gh` CLI, so no third-party action touches the token. Actions are pinned by SHA.
 
@@ -41,16 +42,25 @@ The binary is not signed with a Developer ID or notarized (decision [0011](../de
 
 The flag was set by hand to look like a browser download, so a real download is likely but not proven to behave the same.
 
+# First run (v0.1.0, 2026-12-12)
+
+The workflow passed on the first try. The draft release has the three files. Its first notes were only GitHub's changelog link, because GitHub lists pull requests and there were none; they were replaced by the generated changelog afterwards. Checked on the downloaded files:
+
+- `shasum -a 256 -c checksums.txt` passes.
+- `gh attestation verify` passes. The provenance attestation names the signer `defmsy/alfred-cheat-next/.github/workflows/release.yml@refs/tags/v0.1.0`, and the SBOM attestation verifies too. On a pipe or script the command prints nothing and returns 0; in a terminal it prints a success message.
+- The SBOM is SPDX 2.3 with 25 packages: the Go standard library 1.27.5, `golang.org/x/text` v0.45.0, and the GitHub Actions the workflows use. Syft scans the workflow files, so the actions appear next to the Go modules.
+- The unpacked package has `info.plist` version `0.1.0` and a universal binary with the ad-hoc signature. It runs and answers a query.
+- The binary is identical to one built locally with the same Go version (same SHA-256), because the build uses `-trimpath` and no cgo. The zip is not identical, because it holds file timestamps.
+
 # Not verified
 
-- The release workflow has not run yet. Its first run is the first tag.
-- Syft's SBOM of the source tree and the attestations are untested.
-- Builds are not reproducible bit for bit: the zip holds file timestamps.
+- An import of the released package into Alfred, following the README steps.
+- A real browser download. The quarantine behaviour was tested with a flag set by hand.
 
-# Plan for the first tag
+# Release checklist
 
-1. Push `v0.1.0`. If the workflow fails, delete the tag and the draft release, fix and push again. There is no tag ruleset yet.
-2. Check the draft: three files, notes, `gh attestation verify` on the downloaded package, and an import into Alfred following the README.
-3. Publish it, then add a ruleset that blocks deleting and updating `v*` tags.
+1. Push `vX.Y.Z` on a commit that is on `main`. If the workflow fails, delete the tag and the draft, fix and push again.
+2. Check the draft as above, edit the notes, and publish it.
+3. After the first published release, add a ruleset that blocks deleting and updating `v*` tags.
 
 [^attest]: actions/attest

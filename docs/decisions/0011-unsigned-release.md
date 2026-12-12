@@ -28,6 +28,6 @@ The mechanics are in [release process](../design/release.md).[^design]
 - Install needs one terminal command. Users who skip it get a binary that macOS kills, and Alfred shows no results.
 - Integrity rests on SHA-256 checksums and Sigstore attestations that the GitHub CLI verifies. This does not replace a signature that macOS itself trusts.
 - If the number of users grows, or the quarantine step costs users, Developer ID signing and notarization can be added later as a new decision, and the README step goes away.
-- A release is only reproducible in content, not byte for byte.
+- The binary is reproducible (same Go version gives the same bytes); the zip is not, because of file timestamps.
 
 [^design]: Release process

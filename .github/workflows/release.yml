@@ -59,5 +59,7 @@ jobs:
         with:
           subject-path: release/*.alfredworkflow
           sbom-path: release/sbom.spdx.json
+      - name: Release notes
+        run: go run ./cmd/changelog -repo "$GITHUB_REPOSITORY" "$TAG" > "$RUNNER_TEMP/notes.md"
       - name: Create the draft release
-        run: gh release create "$TAG" --draft --generate-notes --title "$TAG" release/*
+        run: gh release create "$TAG" --draft --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" release/*
