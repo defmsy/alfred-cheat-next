@@ -49,6 +49,6 @@ The docs are part of the deliverable, not an afterthought.
 
 ## Next steps
 
-1. The first release: push the tag `v0.1.0`, check the draft (see "Plan for the first tag" in `docs/design/release.md`), publish it, then add a ruleset for `v*` tags. The release workflow has not run yet.
+No increment is planned. v0.1.0 is released (see `docs/design/release.md`). Candidates, none started: a configurable editor field (ADR 0010), a per-file warning instead of failing on one unreadable sheet (`docs/design/sheet-discovery.md`), Developer ID signing and notarization (ADR 0011), the OpenSSF Best Practices badge, and testing other Alfred versions.
 
-Order and scope are the owner's call: ask before starting any step.
+Order and scope are the owner's call: ask before starting any of them.

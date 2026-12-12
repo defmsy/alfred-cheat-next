@@ -52,15 +52,17 @@ The workflow passed on the first try. The draft release has the three files. Its
 - The unpacked package has `info.plist` version `0.1.0` and a universal binary with the ad-hoc signature. It runs and answers a query.
 - The binary is identical to one built locally with the same Go version (same SHA-256), because the build uses `-trimpath` and no cgo. The zip is not identical, because it holds file timestamps.
 
+# Published
+
+The owner published v0.1.0 on 2026-12-12. A ruleset, `protect-release-tags`, now blocks deleting and updating `v*` tags. The README's Install steps were then run against the public release: download with `curl`, set the quarantine flag by hand, `shasum -a 256 -c`, `gh attestation verify` (exit 0), `xattr -d com.apple.quarantine`, then import. Alfred showed version 0.1.0, the installed binary had no quarantine flag, and it answered a query.
+
 # Not verified
 
-- An import of the released package into Alfred, following the README steps.
 - A real browser download. The quarantine behaviour was tested with a flag set by hand.
 
 # Release checklist
 
-1. Push `vX.Y.Z` on a commit that is on `main`. If the workflow fails, delete the tag and the draft, fix and push again.
-2. Check the draft as above, edit the notes, and publish it.
-3. After the first published release, add a ruleset that blocks deleting and updating `v*` tags.
+1. Push `vX.Y.Z` on a commit that is on `main`, only when the owner asks. The tag cannot be moved or deleted afterwards, so a bad release needs a new version: delete the release, not the tag, or ask the owner to lift the ruleset.
+2. Check the draft as above, edit the notes, and have the owner publish it.
 
 [^attest]: actions/attest
