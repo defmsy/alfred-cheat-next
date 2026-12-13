@@ -6,6 +6,9 @@ tags: [design, release, supply-chain]
 status: draft
 generated: { by: "hermes-agent/claude-sonnet-5-5", at: "2026-12-13T02:00:00Z" }
 sources:
+  - id: bp-criteria
+    resource: https://www.bestpractices.dev/en/criteria/0
+    title: OpenSSF Best Practices passing criteria
   - id: attest
     resource: https://github.com/actions/attest
     title: actions/attest
@@ -52,6 +55,16 @@ The workflow passed on the first try. The draft release has the three files. Its
 - The unpacked package has `info.plist` version `0.1.0` and a universal binary with the ad-hoc signature. It runs and answers a query.
 - The binary is identical to one built locally with the same Go version (same SHA-256), because the build uses `-trimpath` and no cgo. The zip is not identical, because it holds file timestamps.
 
+# Release notes
+
+The generated list of commit subjects is the detailed record, but it is not a summary. The OpenSSF Best Practices criteria[^bp-criteria] ask for a human-readable summary of the major changes and say that release notes must not be the raw output of a version control log. So, before the owner publishes a draft, they put a short summary at the top, written by hand:
+
+1. One to three sentences on what changes for users.
+2. What an upgrade needs: re-import the package, a changed or new setting, a removed behaviour. Say "Nothing" if that is the case.
+3. Every fixed vulnerability that has a public identifier (CVE, GHSA or a Go vulnerability number such as GO-2026-7038), or the line "No known security fixes."
+
+The agent can draft this summary from the generated list. The owner edits and publishes.
+
 # Published
 
 The owner published v0.1.0 on 2026-12-12. A ruleset, `protect-release-tags`, now blocks deleting and updating `v*` tags. The README's Install steps were then run against the public release: download with `curl`, set the quarantine flag by hand, `shasum -a 256 -c`, `gh attestation verify` (exit 0), `xattr -d com.apple.quarantine`, then import. Alfred showed version 0.1.0, the installed binary had no quarantine flag, and it answered a query.
@@ -63,6 +76,7 @@ The owner published v0.1.0 on 2026-12-12. A ruleset, `protect-release-tags`, now
 # Release checklist
 
 1. Push `vX.Y.Z` on a commit that is on `main`, only when the owner asks. The tag cannot be moved or deleted afterwards, so a bad release needs a new version: delete the release, not the tag, or ask the owner to lift the ruleset.
-2. Check the draft as above, edit the notes, and have the owner publish it.
+2. Check the draft as above, and have the owner write a short summary at the top of the notes before publishing (see "Release notes" below).
 
 [^attest]: actions/attest
+[^bp-criteria]: OpenSSF Best Practices passing criteria

@@ -62,6 +62,10 @@ Internal docs live in [`docs/`](docs/index.md) as an [Open Knowledge Format](htt
 
 Agents and contributors: read [`AGENTS.md`](AGENTS.md) first (`CLAUDE.md` is a symlink to it).
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Security
 
 Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).

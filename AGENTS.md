@@ -30,6 +30,7 @@ The legacy source is not in this repo. A local clone is at `~/Projects/open-sour
   - Handle or return every error; no panics for bad input. Prefer returning values over mutating shared state.
   - No speculative code: no unused parameters, interfaces with one implementation, options or layers that nothing needs yet (YAGNI). Duplicate once, abstract on the third use.
   - Tests are table-driven, named for the behaviour they pin, and the first documentation of the rules. Add a fuzz test for every parser of untrusted text.
+- **Contributions and releases:** `CONTRIBUTING.md` is the public version of these conventions. Keep the two in step. Before a release is published, draft the hand-written summary for its notes (`docs/design/release.md`, "Release notes"); the owner edits and publishes.
 - **Increments:** small, one reviewable step at a time. Show a design for approval before building anything non-trivial. Settle small choices yourself and state them in one line.
 - **Tests:** write tests with the code. Run `make all` (`go vet`, `go test -race`, build) and `make lint` before reporting a step done, `make vuln` when dependencies change, `make fuzz` after touching a parser, `make package` when the workflow or plist changes, and `make actionlint` after editing a GitHub workflow. Never push a release tag unless the owner asks.
 - **CI and security:** see `docs/design/quality-and-security.md`. Pin every GitHub Action by commit SHA, keep top-level workflow `permissions` at `contents: read`, and keep tool versions in the `Makefile` and `ci.yml` identical.

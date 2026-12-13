@@ -28,5 +28,6 @@ GitHub's generated release notes list merged pull requests. This project commits
 - Only tags of the form `vX.Y.Z` count as releases, and versions are ordered numerically.
 - Notes end with a link to the comparison with the previous tag, or to the commit list for the first release.
 - A `BREAKING CHANGE:` footer in a commit body is not read, only the `!` marker.
+- The list is the detailed record, not the summary. The owner adds a hand-written summary at the top of each release before publishing it, see [release process](../design/release.md).
 
 [^release]: Release process

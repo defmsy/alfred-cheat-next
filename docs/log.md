@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Creation**: Added `CONTRIBUTING.md` and the release-notes summary convention to the [release process](design/release.md).
 * **Update**: Deployed the [project home page](design/project-site.md) to GitHub Pages and set it as the repository homepage.
 * **Update**: Added three Alfred screenshots to the [project home page](design/project-site.md).
 * **Creation**: Documented the [project home page](design/project-site.md) and recorded [decision 0013](decisions/0013-static-project-site-on-github-pages.md); added `site/` and the Pages workflow.
