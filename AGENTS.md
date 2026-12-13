@@ -6,7 +6,7 @@ Guidance for AI coding agents and contributors working on alfred-cheat-next. `CL
 
 A Go rewrite of the archived Python Alfred workflow [alfred-cheat](https://github.com/wayneyaoo/alfred-cheat). It searches the user's own plain-text cheat sheets from Alfred. See [`README.md`](README.md) for the user-facing summary.
 
-**Current state:** the workflow builds and runs, and `cheat` returns one placeholder item. The sheet directory is configured through Alfred (`internal/config`). `cheat` lists sheets, lists and searches a sheet's entries, searches all sheets (`internal/match` ranks them) pastes a chosen command and opens its sheet file with Cmd+Enter. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `internal/sheet` (parses one sheet's text), `internal/library` (finds and merges sheet files), `internal/config` (reads the settings from the environment), `internal/query` (parses the typed text), `internal/match` (ranks texts against a phrase), `internal/results` (builds Alfred items), `internal/changelog` and `cmd/changelog` (release notes from commit subjects), `workflow/info.plist`, `Makefile`. See `docs/design/` (workflow skeleton, configuration, query handling, matcher, sheet parser, sheet discovery).
+**Current state:** the workflow builds and runs, and `cheat` returns one placeholder item. The sheet directory is configured through Alfred (`internal/config`). `cheat` lists sheets, lists and searches a sheet's entries, searches all sheets (`internal/match` ranks them) pastes a chosen command and opens its sheet file with Cmd+Enter. Layout: `cmd/cheat` (entry point), `internal/alfred` (Script Filter JSON), `internal/sheet` (parses one sheet's text), `internal/library` (finds and merges sheet files), `internal/config` (reads the settings from the environment), `internal/query` (parses the typed text), `internal/match` (ranks texts against a phrase), `internal/results` (builds Alfred items), `internal/changelog` and `cmd/changelog` (release notes from commit subjects), `site/` (the GitHub Pages home page, plain HTML and CSS with its tests), `workflow/info.plist`, `Makefile`. See `docs/design/` (workflow skeleton, configuration, query handling, matcher, sheet parser, sheet discovery, release process, project home page).
 
 ## Read the docs first
 
@@ -45,7 +45,7 @@ The docs are part of the deliverable, not an afterthought.
 - Update the `index.md` of the directory when you add or remove a concept.
 - Concept files need frontmatter with at least `type`. Agent-written content records `generated: { by: "<producer>/<version>", at: "<RFC 3339 instant>" }`. Never write a `verified` entry with a `human:` actor: only the owner confirms content.
 - Validate before finishing a docs change. The checker is OKF's `skills/okf-generate/scripts/validate.py`:
-  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 30 files, 0 errors, 0 warnings.
+  `python3 validate.py docs --strict` (needs PyYAML; fetch the script from the OKF repo, it is not vendored here). Last run: 32 files, 0 errors, 0 warnings.
 
 ## Next steps
 

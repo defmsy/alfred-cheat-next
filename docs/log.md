@@ -1,6 +1,8 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Update**: Added three Alfred screenshots to the [project home page](design/project-site.md).
+* **Creation**: Documented the [project home page](design/project-site.md) and recorded [decision 0013](decisions/0013-static-project-site-on-github-pages.md); added `site/` and the Pages workflow.
 * **Update**: v0.1.0 published; added the release tag ruleset and recorded the install check in [release process](design/release.md).
 * **Creation**: Recorded [decision 0012](decisions/0012-changelog-from-commit-messages.md): release notes are generated from commit messages.
 * **Update**: Recorded the first release run (v0.1.0 draft) and its checks in [release process](design/release.md).

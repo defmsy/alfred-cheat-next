@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>alfred-cheat-next: your own cheat sheets in Alfred</title>
+  <meta name="description" content="An Alfred workflow that searches the plain-text cheat sheets you write yourself and pastes the entry you pick. Written in Go.">
+  <link rel="canonical" href="https://defmsy.github.io/alfred-cheat-next/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6b5d'/%3E%3Cpath d='M9 10l7 6-7 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 22h6' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="alfred-cheat-next">
+  <meta property="og:description" content="Your own plain-text cheat sheets, searchable from Alfred.">
+  <meta property="og:url" content="https://defmsy.github.io/alfred-cheat-next/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#top"><span class="prompt" aria-hidden="true">&gt;_</span> alfred-cheat-next</a>
+    <nav aria-label="Main">
+      <a href="#write">Write a sheet</a>
+      <a href="#search">Search</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/defmsy/alfred-cheat-next">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <h1>Your own cheat sheets, one keystroke away in Alfred.</h1>
+      <p class="lead">alfred-cheat-next searches the plain-text files you write yourself. Type <code>cheat</code>, pick an entry, and it is pasted into the app you are working in.</p>
+      <p class="actions">
+        <a class="button primary" href="https://github.com/defmsy/alfred-cheat-next/releases/latest">Download the latest release</a>
+        <a class="button" href="https://github.com/defmsy/alfred-cheat-next">View on GitHub</a>
+      </p>
+      <p class="facts">For Alfred 6 on macOS &middot; MIT license &middot; one Go binary, no Python</p>
+    </section>
+
+    <figure class="shot">
+      <img src="assets/alfred-search-all.png" width="720" height="339" alt="Alfred's search field with the text &ldquo;cheat -s extract&rdquo;. Five results are listed, each a command with its sheet and comment below it, for example &ldquo;tar xzf archive.tgz&rdquo; with &ldquo;tar: Extract a gzip archive&rdquo;.">
+      <figcaption>Searching all sheets for &ldquo;extract&rdquo;. Each result names the sheet it comes from.</figcaption>
+    </figure>
+
+    <section id="write">
+      <h2>1. Write a sheet</h2>
+      <p>A sheet is a text file named after the command it covers, for example <code>tar</code>. Separate entries with a blank line. In each entry the last line is the command and the lines above it are its comment.</p>
+      <pre><code># Extract a gzip archive
+tar xzf archive.tgz
+
+# List what an archive contains
+tar tzf archive.tgz</code></pre>
+      <p>Put your sheets in one folder and choose it in the workflow's configuration. Sub-folders are fine, hidden files and editor backups are ignored, and files with the same name are merged into one sheet.</p>
+    </section>
+
+    <section id="search">
+      <h2>2. Type <code>cheat</code></h2>
+      <figure class="shot">
+        <img src="assets/alfred-sheets.png" width="720" height="339" alt="Alfred's search field with the text &ldquo;cheat&rdquo;. Five sheets are listed with their number of entries: docker 3, find 2, git 4, tar 4 and unzip 2.">
+        <figcaption><code>cheat</code> lists your sheets.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/alfred-sheet.png" width="720" height="287" alt="Alfred's search field with the text &ldquo;cheat tar&rdquo;. Four entries of the tar sheet are listed, each a command with its comment below it, for example &ldquo;tar tzf archive.tgz&rdquo; with &ldquo;List what an archive contains&rdquo;.">
+        <figcaption><code>cheat tar</code> lists the entries of one sheet. Press <kbd>Enter</kbd> to paste one.</figcaption>
+      </figure>
+      <table>
+        <caption class="sr-only">What to type in Alfred and what it shows</caption>
+        <thead>
+          <tr><th scope="col">You type</th><th scope="col">You get</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cheat</code></td><td>Every sheet, with its number of entries</td></tr>
+          <tr><td><code>cheat tar</code></td><td>The entries of the sheet <code>tar</code>. A partial name lists the matching sheets.</td></tr>
+          <tr><td><code>cheat tar xz</code></td><td>The entries of <code>tar</code> that match <code>xz</code>, best match first</td></tr>
+          <tr><td><code>cheat -s xz</code></td><td>The matching entries from all your sheets, each with its sheet name</td></tr>
+        </tbody>
+      </table>
+      <p><kbd>Enter</kbd> pastes the command into the frontmost app. <kbd>Cmd</kbd>+<kbd>Enter</kbd> opens the sheet file in your default app. Matching ignores case and accents, and every word you type has to match.</p>
+    </section>
+
+    <section id="install">
+      <h2>3. Install</h2>
+      <p>Download <code>alfred-cheat-next-X.Y.Z.alfredworkflow</code> and <code>checksums.txt</code> from the <a href="https://github.com/defmsy/alfred-cheat-next/releases/latest">latest release</a>, then check the file:</p>
+      <pre><code>shasum -a 256 -c checksums.txt
+gh attestation verify alfred-cheat-next-X.Y.Z.alfredworkflow --repo defmsy/alfred-cheat-next</code></pre>
+      <p>The workflow is <strong>not signed or notarized</strong>, so macOS blocks the binary of a downloaded copy. After you have checked the file, clear the download flag <em>before</em> you import it:</p>
+      <pre><code>xattr -d com.apple.quarantine alfred-cheat-next-X.Y.Z.alfredworkflow</code></pre>
+      <p>Double-click the file to import it and choose your cheat sheet folder. If you still have the original alfred-cheat workflow, disable it: both use the keyword <code>cheat</code>.</p>
+      <p class="note">Only Alfred 6 has been tested.</p>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>This is a rewrite in Go of <a href="https://github.com/wayneyaoo/alfred-cheat">alfred-cheat</a> by Wayne Yao, which is no longer maintained. Existing sheets keep working. The design notes are open too: see the <a href="https://github.com/defmsy/alfred-cheat-next/tree/main/docs">docs</a> for how it works and why.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="https://github.com/defmsy/alfred-cheat-next">Source</a> &middot;
+      <a href="https://github.com/defmsy/alfred-cheat-next/releases">Releases</a> &middot;
+      <a href="https://github.com/defmsy/alfred-cheat-next/issues">Report a bug</a> &middot;
+      <a href="https://github.com/defmsy/alfred-cheat-next/security/policy">Security policy</a> &middot;
+      <a href="https://github.com/defmsy/alfred-cheat-next/blob/main/LICENSE">MIT license</a>
+    </p>
+  </footer>
+</body>
+</html>

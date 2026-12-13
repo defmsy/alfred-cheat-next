@@ -54,6 +54,8 @@ Double-click the `.alfredworkflow` file to import it into Alfred. Alfred asks fo
 
 ## Documentation
 
+Project home page: <https://defmsy.github.io/alfred-cheat-next/>.
+
 Internal docs live in [`docs/`](docs/index.md) as an [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) (OKF v0.3) bundle: Markdown files with YAML frontmatter. Start at [`docs/index.md`](docs/index.md). It holds the analysis of the legacy workflow and the decision records for the rewrite.
 
 ## Working on it
