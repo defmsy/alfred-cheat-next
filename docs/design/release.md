@@ -67,7 +67,7 @@ The agent can draft this summary from the generated list. The owner edits and pu
 
 # Published
 
-The owner published v0.1.0 on 2026-12-12. A ruleset, `protect-release-tags`, now blocks deleting and updating `v*` tags. The README's Install steps were then run against the public release: download with `curl`, set the quarantine flag by hand, `shasum -a 256 -c`, `gh attestation verify` (exit 0), `xattr -d com.apple.quarantine`, then import. Alfred showed version 0.1.0, the installed binary had no quarantine flag, and it answered a query.
+The owner published v0.1.0 on 2026-12-12. Its notes got the hand-written summary afterwards (edited on the published release; the tag, the assets, the checksum and the attestation are unchanged). A ruleset, `protect-release-tags`, now blocks deleting and updating `v*` tags. The README's Install steps were then run against the public release: download with `curl`, set the quarantine flag by hand, `shasum -a 256 -c`, `gh attestation verify` (exit 0), `xattr -d com.apple.quarantine`, then import. Alfred showed version 0.1.0, the installed binary had no quarantine flag, and it answered a query.
 
 # Not verified
 
