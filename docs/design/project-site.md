@@ -59,6 +59,10 @@ Mutation checks: lowering the contrast of one colour, adding an external link, a
 
 Local preview: `python3 -m http.server --directory site 8000`, then open `http://localhost:8000/`. The 404 page uses absolute paths under `/alfred-cheat-next/`, so it only looks right once deployed.
 
-Checked in a browser on 2026-12-12 at 1280 and 390 pixels wide, in the light and the dark scheme, with the screenshots: no overflow, readable code blocks and table, the screenshots sit in the text column and read well on both backgrounds. Not checked: the deployed page, Lighthouse scores, other browsers.
+Checked in a browser on 2026-12-12 at 1280 and 390 pixels wide, in the light and the dark scheme, with the screenshots: no overflow, readable code blocks and table, the screenshots sit in the text column and read well on both backgrounds. Not checked: Lighthouse scores, other browsers.
+
+# Deployed (2026-12-12)
+
+Pages was enabled with the source "GitHub Actions", and the repository homepage was set to `https://defmsy.github.io/alfred-cheat-next/`. The first run of `pages.yml` passed. Checked on the live site: the home page, the style sheet, the three screenshots and `404.html` answer 200 with the right content types. An unknown path and `site_test.go` answer 404 with the styled not-found page, so the Go test file is not published. In a browser the images load at 720 px and the links point only to this repository and the original alfred-cheat. GitHub serves the pages with `cache-control: max-age=600`, so a change can take up to ten minutes to show.
 
 [^bp-criteria]: OpenSSF Best Practices passing criteria
