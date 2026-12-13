@@ -3,6 +3,7 @@
 [![CI](https://github.com/defmsy/alfred-cheat-next/actions/workflows/ci.yml/badge.svg)](https://github.com/defmsy/alfred-cheat-next/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/defmsy/alfred-cheat-next/actions/workflows/codeql.yml/badge.svg)](https://github.com/defmsy/alfred-cheat-next/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/defmsy/alfred-cheat-next/badge)](https://scorecard.dev/viewer/?uri=github.com/defmsy/alfred-cheat-next)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18076/badge)](https://www.bestpractices.dev/projects/18076)
 [![License: MIT](https://img.shields.io/github/license/defmsy/alfred-cheat-next)](LICENSE)
 [![Go version](https://img.shields.io/github/go-mod/go-version/defmsy/alfred-cheat-next)](go.mod)
 

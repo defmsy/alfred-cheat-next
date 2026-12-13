@@ -157,6 +157,7 @@ func TestOnlyExpectedExternalAddresses(t *testing.T) {
 		"https://github.com/defmsy/alfred-cheat-next",
 		"https://github.com/wayneyaoo/alfred-cheat",
 		"https://defmsy.github.io/alfred-cheat-next/",
+		"https://www.bestpractices.dev/projects/18076", // a link only: the badge image is not embedded, so the page makes no third-party request
 	}
 	for _, name := range []string{"index.html", "404.html", "style.css"} {
 		content := readFile(t, name)

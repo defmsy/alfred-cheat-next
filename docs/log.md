@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-12
+* **Update**: Earned the OpenSSF Best Practices passing badge (project 18076); added it to the README and the home page footer, see [quality and security tooling](design/quality-and-security.md).
 * **Update**: Added the hand-written summary to the v0.1.0 release notes ([release process](design/release.md)).
 * **Creation**: Added `CONTRIBUTING.md` and the release-notes summary convention to the [release process](design/release.md).
 * **Update**: Deployed the [project home page](design/project-site.md) to GitHub Pages and set it as the repository homepage.

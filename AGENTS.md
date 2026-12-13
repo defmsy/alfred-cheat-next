@@ -50,6 +50,6 @@ The docs are part of the deliverable, not an afterthought.
 
 ## Next steps
 
-No increment is planned. v0.1.0 is released (see `docs/design/release.md`). Candidates, none started: a configurable editor field (ADR 0010), a per-file warning instead of failing on one unreadable sheet (`docs/design/sheet-discovery.md`), Developer ID signing and notarization (ADR 0011), the OpenSSF Best Practices badge, and testing other Alfred versions.
+No increment is planned. v0.1.0 is released (see `docs/design/release.md`). Candidates, none started: a configurable editor field (ADR 0010), a per-file warning instead of failing on one unreadable sheet (`docs/design/sheet-discovery.md`), Developer ID signing and notarization (ADR 0011), and testing other Alfred versions. The OpenSSF Best Practices passing badge is earned (project 18076); keep its answers true (`docs/design/quality-and-security.md`).
 
 Order and scope are the owner's call: ask before starting any of them.

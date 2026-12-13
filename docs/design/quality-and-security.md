@@ -39,11 +39,19 @@ sources:
 - A ruleset on `v*` tags blocks deleting and updating release tags. A ruleset on `main` blocks deletion and force pushes. It does not require pull requests or status checks, because the project is solo and pushes to `main` directly. Add required checks when the owner starts using pull requests.
 - `.github/CODEOWNERS` assigns every path to `@defmsy`. It only takes effect once a ruleset requires code owner review, which is not the case yet.
 
+# OpenSSF Best Practices badge
+
+The project earned the **passing** badge on 2026-12-12 in the Metal series (project 18076, https://www.bestpractices.dev/projects/18076). The owner filled in the form with their GitHub login, using answers and evidence checked by the agent: the issue count, private vulnerability reporting, coverage, the secret scan, the absence of cryptography imports, govulncheck and CodeQL results. The two knowledge items (`know_secure_design`, `know_common_errors`) are the owner's own attestation. The Baseline series was not chosen: Scorecard reads only the Metal tiers, and Baseline 1 asks for a mechanism that blocks direct commits to `main`, which a solo maintainer who pushes there does not have.
+
+The badge is in the README and linked from the home page footer. The page links to it and does not embed the image, so it makes no third-party request. Scorecard's `CII-Best-Practices` check was 0 at the time of the first badge commit, and should become 5 (passing) when Scorecard next runs.
+
+Answers that depend on later behaviour, to keep true: bug reports acknowledged within a week (`CONTRIBUTING.md`), a hand-written summary in every release's notes ([release process](release.md)), tests with new behaviour, and the CI jobs. If one of these stops holding, the badge page should be corrected.
+
 # Not set up
 
 - Coverage services (Codecov, Coveralls): CI prints the total coverage instead.
 - Release signing: not done on purpose, see [decision 0011](../decisions/0011-unsigned-release.md). SBOM and build provenance are produced by the [release process](release.md).
-- OpenSSF Best Practices badge: the passing level fits this setup. Silver needs 80% coverage and documented governance.[^bp-criteria] Gold needs two unassociated contributors, so it is out of reach for a solo project.
+- Best Practices silver and gold: silver needs 80% statement coverage and documented governance.[^bp-criteria] Gold needs two unassociated contributors, so it is out of reach for a solo project. The passing level is earned, see the next section.
 
 # Verified
 
